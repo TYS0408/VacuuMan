@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Title.h"
-#include"Game.h"
+#include"LoadingScene.h"
 #include"SoundManager/SoundManager.h"
 namespace
 {
@@ -73,7 +73,10 @@ Title::Title()
 
 Title::~Title()
 {
-	DeleteGO(m_titleBGM);
+	if (m_soundManager != nullptr)
+	{
+		m_soundManager->StopBGM(m_titleBGM);
+	}
 }
 
 bool Title::Start()
@@ -281,7 +284,7 @@ void Title::UpdateFadeOut()
 	/** 真っ暗になったらゲームへ */
 	if (t >= 1.0f)
 	{
-		m_game = NewGO<Game>(0, "game");
+		m_loadingScene = NewGO<LoadingScene>(0, "loadingScene");
 		DeleteGO(this);
 	}
 }

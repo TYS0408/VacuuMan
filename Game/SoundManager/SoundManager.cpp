@@ -82,3 +82,20 @@ SoundSource* SoundManager::PlayingSE(SoundSE number, bool isLoop)
 
 	return se;
 }
+
+void SoundManager::StopBGM(SoundSource * bgm)
+{
+	if (m_nowBGM == bgm)
+	{
+		return;
+	}
+
+	/** 管理中のBGMだったら、ポインタを無効化する*/
+	if (m_nowBGM == bgm)
+	{
+		m_nowBGM = nullptr;
+	}
+	DeleteGO(bgm);
+	bgm = nullptr;
+
+}

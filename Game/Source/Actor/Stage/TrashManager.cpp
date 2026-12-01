@@ -129,7 +129,7 @@ namespace
 	constexpr int SCORE_FOOD_CAN = 100;
 	/** ピザ箱*/
 	constexpr int SCORE_PIZZA_BOX= 400;
-	/***/
+	/**段ボール*/
 	constexpr int SCORE_BOX = 500;
 
 	/** 1個のゴミに対する座標の抽選やり直し上限*/
@@ -145,7 +145,7 @@ namespace
 	/* 吸引が届く距離**/
 	constexpr float SUCTION_RANGE = 150.0f;
 	/** 吸引の扇形の半角(度)*/
-	constexpr float SUCTION_HALF_ANGLE_DEG = 45.0f;
+	constexpr float SUCTION_HALF_ANGLE_DEG = 60.0f;
 	/** この距離まで近づいたら吸い込み完了*/
 	constexpr float ABSORB_DISTANCE = 40.0f;
 	/** 吸い寄せ速度(遠い時と近い時)*/

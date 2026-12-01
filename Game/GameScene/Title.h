@@ -1,5 +1,6 @@
 ﻿#pragma once
 class Game;
+class LoadingScene;
 class SoundManager;
 
 class Title : public IGameObject
@@ -62,11 +63,12 @@ private:
 	bool m_isAButtonPressed = false;
 	/** 入力を受け付けるまでの待ち時間(秒)*/
 	float m_inputWaitTimer = 1.0f;
-	Game* m_game = nullptr;
 	/** タイトルのBGMとSEを管理するサウンドマネージャー */
 	SoundManager* m_soundManager = nullptr;
 	/** タイトルのBGM*/
 	SoundSource* m_titleBGM = nullptr;
+	/** LoadingScene */
+	LoadingScene* m_loadingScene = nullptr;
 	/** フェードインタイマー*/
 	float m_fadeTimer = 0.0f;
 	/** 点滅の位相*/

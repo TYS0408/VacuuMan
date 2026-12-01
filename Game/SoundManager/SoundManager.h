@@ -28,6 +28,9 @@ public:
 	SoundSource* PlayingBGM(SoundBGM number, bool isLoop = true);
 
 	SoundSource* PlayingSE(SoundSE number, bool isLoop = true);
+
+	/** BGMを停止して削除する関数*/
+	void StopBGM(SoundSource * bgm);
 public:
 	/** BGMの音量 */
 	float m_bgmVolume = 0.5f;
