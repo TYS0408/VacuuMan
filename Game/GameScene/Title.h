@@ -13,8 +13,6 @@ public:
 	void Render(RenderContext& rc)override;
 
 public:
-	///** タイトルで行う処理*/
-	//void InTitle();
 
 	/** タイトルUIを点滅させる関数*/
 	void FadeUI();

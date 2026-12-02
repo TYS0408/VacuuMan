@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Title.h"
-#include"LoadingScene.h"
+#include"GameScene/LoadingScene.h"
 #include"SoundManager/SoundManager.h"
 namespace
 {

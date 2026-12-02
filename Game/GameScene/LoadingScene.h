@@ -22,8 +22,11 @@ private:
 	Game* m_game = nullptr;
 	/** ロード画面が終わったかどうかのフラグ*/
 	bool m_isLoadingEnd = false;
-
 	/** ロード画面を表示する時間*/
 	float m_elapsedTime = 0.0f;
+	/** フェードのアルファ(0〜1)*/
+	float m_fadeAlpha = 1.0f;
+	/** フェードしているかどうか*/
+	bool m_isFadeIn = false;
 };
 

@@ -85,7 +85,7 @@ SoundSource* SoundManager::PlayingSE(SoundSE number, bool isLoop)
 
 void SoundManager::StopBGM(SoundSource * bgm)
 {
-	if (m_nowBGM == bgm)
+	if (bgm ==nullptr)
 	{
 		return;
 	}

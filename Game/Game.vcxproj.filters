@@ -140,7 +140,9 @@
     <ClCompile Include="TrashBox\TrashBox.cpp">
       <Filter>TrashBox</Filter>
     </ClCompile>
-    <ClCompile Include="LoadingScene.cpp" />
+    <ClCompile Include="GameScene\LoadingScene.cpp">
+      <Filter>GameScene</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -219,6 +221,8 @@
     <ClInclude Include="TrashBox\TrashBox.h">
       <Filter>TrashBox</Filter>
     </ClInclude>
-    <ClInclude Include="LoadingScene.h" />
+    <ClInclude Include="GameScene\LoadingScene.h">
+      <Filter>GameScene</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -22,7 +22,9 @@ namespace
 	const Vector3 VACUUMAN_GIF_POS = Vector3(800.0f, -410.0f, 0.0f);
 
 	/** ロード画面を表示する時間*/
-	const float LOADING_TIME = 3.0f;
+	const float LOADING_TIME = 2.0f;
+	/** フェードにかける時間*/
+	constexpr float FADEOUT_TIME = 2.0f;
 }
 
 
@@ -74,9 +76,23 @@ void LoadingScene::Update()
 	}
 	else if (m_elapsedTime >= LOADING_TIME)
 	{
-		m_game->StartGame();
-		DeleteGO(this);
+		/** 最初の一回だけゲームを開始*/
+		if (!m_isFadeIn)
+		{
+			m_isFadeIn = true;
+			m_game->StartGame();
+		}
+		/** 黒背景を徐々に透明にしてゲーム画面を表示する*/
+		m_fadeAlpha -= g_gameTime->GetFrameDeltaTime() / FADEOUT_TIME;
+		if (m_fadeAlpha <= 0.0f)
+		{
+			DeleteGO(this);
+			return;
+		}
+		m_spriteRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, m_fadeAlpha));
+		
 	}
+	m_spriteRender.Update();
 }
 
 
@@ -84,5 +100,9 @@ void LoadingScene::Render(RenderContext& rc)
 {
 	/** 背景を先に描画*/
 	m_spriteRender.Draw(rc);
-	m_vacuumAnimSpriteRender.Draw(rc);
+	/** フェード開始後はGIFを出さない(黒幕だけ残す)*/
+	if (!m_isFadeIn)
+	{
+		m_vacuumAnimSpriteRender.Draw(rc);
+	}
 }
