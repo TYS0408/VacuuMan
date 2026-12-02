@@ -28,7 +28,7 @@ public:
 	void Update()override;
 	void Render(RenderContext& rc)override {};
 
-
+	
 	/** 清潔度(0.0〜1.0)*/
 	float GetCleanRate() const
 	{
@@ -58,6 +58,9 @@ public:
 
 	/** 所持しているごみをすべて捨てて、達成率とスコアに反映させる。捨てた個数を返す*/
 	int DiscardHeldTrash();
+
+	/** 分割でゴミを生成するための関数*/
+	bool LoadStepByStep();
 private:
 	/** ゴミとそのゴミが沸いた区画のペア*/
 	struct TrashEntry
@@ -65,6 +68,7 @@ private:
 		Trash* trash;
 		EnArea area;
 	};
+	
 private:
 	/** その地点にゴミを置けるか(床以外の当たり判定が無いか)*/
 	bool CanPlaceTrash(float x, float z,float&outY)const;
@@ -90,7 +94,7 @@ private:
 	void PullTrash(Trash* trash, const Vector3& nozzlePos, float speed, float deltaTime)const;
 	/** ゴミの種類に応じたスコアを返す*/
 	int GetTrashScore(EnTrashType type) const;
-
+	
 private:
 	static constexpr int  AREA_NUM = static_cast<int>(EnArea::enNum);
 	/** 所持できるゴミの数*/
@@ -107,5 +111,9 @@ private:
 	int m_currentCleanPoint = 0; 
 	/** スコア*/
 	Score* m_score = nullptr;
+	/** ゴミを生成するためのインデックス*/
+	int m_spawnIndex = 0;
+	/** ゴミが全て生成されたかどうか*/
+	bool m_isStarted = false;
 };
 

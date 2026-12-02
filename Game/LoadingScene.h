@@ -1,5 +1,7 @@
 ﻿#pragma once
 #include"AnimSpriteRender.h"
+class Game;
+class Pause;
 class LoadingScene : public IGameObject
 {
 public:
@@ -17,5 +19,11 @@ private:
 	AnimSpriteRender m_vacuumAnimSpriteRender;
 	/** GIFの連番ファイルパス*/
 	std::vector<std::string>m_vacuumGifPaths;
+	Game* m_game = nullptr;
+	/** ロード画面が終わったかどうかのフラグ*/
+	bool m_isLoadingEnd = false;
+
+	/** ロード画面を表示する時間*/
+	float m_elapsedTime = 0.0f;
 };
 

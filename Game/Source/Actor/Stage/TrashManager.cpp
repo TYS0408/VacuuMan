@@ -247,20 +247,8 @@ bool TrashManager::Start()
 	m_score = FindGO<Score>("score");
 	/** 乱数のもとになるシード値を設定する*/
 	m_random.seed(std::random_device{}());
-
-	/** 一区画あたりの配置数*/
-	/** 60÷4=15*/
-	const int trasPerArea = TRASH_COUNT / AREA_NUM;
-	/** ここで各区画にゴミを配置する*/
-	/** ここでゴミの総数(現在は50)だけ繰り返す*/
-	for (int i = 0; i < AREA_NUM; i++)
-	{
-		/** 床のみの座標が出るまで引き直し*/
-		for (int n = 0; n < trasPerArea; n++)
-		{
-			SpawnTrash(static_cast<EnArea>(i));
-		}
-	}
+	/** ゴミを分割で生成するためにスタートでフラグをオンにする*/
+	m_isStarted = true;
 	return true;
 }
 
@@ -406,6 +394,23 @@ int TrashManager::GetTrashScore(EnTrashType type)const
 	}
 }
 
+
+bool TrashManager::LoadStepByStep()
+{
+	/** Startが終わるまで待つ*/
+	if (!m_isStarted)
+	{
+		return false;
+	}
+	/** 1フレームに作る量*/
+	constexpr int SPAWN_PER_FRAME = 2;
+	/** 1フレームに作る量だけ繰り返す*/
+	for (int n = 0; n < SPAWN_PER_FRAME&&m_spawnIndex < TRASH_COUNT; n++,m_spawnIndex++)
+	{
+		SpawnTrash(static_cast<EnArea>(m_spawnIndex % AREA_NUM));
+	}
+	return m_spawnIndex >= TRASH_COUNT;
+}
 TrashManager::EnArea TrashManager::GetPlayerArea(const Vector3& playerPos)const
 {
 	/** Xが0以上だったら右側にエフェクトを切り替える*/

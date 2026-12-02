@@ -12,9 +12,6 @@ namespace
 	/** エフェクトの位置(床の中心、少し浮かせる)*/
 	const Vector3 EFFECT_POS = Vector3(0.0f, 20.0f, 400.0f);
 
-	/** ステージ分割エフェクトの大きさ*/
-	//const Vector3 EFFECT_SCALE = Vector3(50.0f, 60.0f, 60.0f);
-
 	/** 確保エフェクトを床から離す位置*/
 	constexpr float SECURE_EFFECT_HEIGHT = 20.0f;
 

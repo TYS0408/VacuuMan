@@ -38,29 +38,135 @@ Game::~Game()
 }
 bool Game::Start()
 {
-	m_player = NewGO<Player>(0, "player");
-
-	m_gameCamera = NewGO<GameCamera>(0, "gamecamera");
-
-	m_stage = NewGO<Stage>(0, "stage");
-
-	m_trashManager = NewGO<TrashManager>(0, "trashmanager");
-
-	m_dog = NewGO<Dog>(0, "dog");
-
-	m_pause = NewGO<Pause>(0, "pause");
-
-	m_timer = NewGO<GameTimer>(0, "timer");
-
-	m_cleanRate = NewGO<CleanRate>(0, "cleanrate");
-
-	m_score = NewGO<Score>(0, "score");
-	m_trashBox = NewGO<TrashBox>(0, "trashbox");
-	m_heldTrashUI = NewGO<HeldTrashUI>(0, "heldtrashui");
-	/** BGMを流す*/
-	SoundManager* soundManager = FindGO<SoundManager>("soundmanager");
-	m_gameBGM = soundManager->PlayingBGM(SoundBGM::enInGameBGM, true);
 	return true;
+}
+
+bool Game::LoadStepByStep()
+{
+
+	/** 分割でNewGOしてゲームの負荷を下げる*/
+	switch (m_initStep)
+	{
+		/** ステージ*/
+	case Game::InitStep::Stage:
+		m_stage = NewGO<Stage>(0, "stage");
+		m_initStep = InitStep::Pause;
+		break;
+		/** ポーズ*/
+	case Game::InitStep::Pause:
+		m_pause = NewGO<Pause>(0, "pause");
+		/** ポーズはロード中に表示できないようにするために非アクティブにする*/
+		m_pause->Deactivate();
+		m_initStep = InitStep::Player;
+		break;
+		/** プレイヤー*/
+	case Game::InitStep::Player:
+		m_player = NewGO<Player>(0, "player");
+		/** ロード中に操作できないようにするために非アクティブにする*/
+		m_player->Deactivate();
+		m_initStep = InitStep::GameCamera;
+		break;
+		/** カメラ*/
+	case Game::InitStep::GameCamera:
+		m_gameCamera = NewGO<GameCamera>(0, "gamecamera");
+		m_initStep = InitStep::Timer;
+		break;
+		/** タイマー*/
+	case Game::InitStep::Timer:
+		m_timer = NewGO<GameTimer>(0, "gametimer");
+		/** ロード中に表示できないようにするために非アクティブにする*/
+		m_timer->Deactivate();
+		m_initStep = InitStep::Score;
+		break;
+		/** スコア*/
+	case Game::InitStep::Score:
+		m_score = NewGO<Score>(0, "score");
+		/** ロード中に表示できないようにするために非アクティブにする*/
+		m_score->Deactivate();
+		m_initStep = InitStep::TrashManager;
+		break;
+		/** トラッシュマネージャー*/
+	case Game::InitStep::TrashManager:
+		if (m_trashManager == nullptr)
+		{
+			m_trashManager = NewGO<TrashManager>(0, "trashmanager");
+			break;
+		}
+		if (m_trashManager->LoadStepByStep())
+		{
+			/** 分割生成が終わったらstepを次に進める*/
+			m_initStep = InitStep::Dog;
+		}
+		
+		break;
+		/** 犬*/
+	case Game::InitStep::Dog:
+		m_dog = NewGO<Dog>(0, "dog");
+		m_initStep = InitStep::CleanRate;
+		break;
+		/** 達成率*/
+	case Game::InitStep::CleanRate:
+		m_cleanRate = NewGO<CleanRate>(0, "cleanrate");
+		/** ロード中に表示できないようにするために非アクティブにする*/
+		m_cleanRate->Deactivate();
+		m_initStep = InitStep::TrashBox;
+		break;
+		/** トラッシュボックス*/
+	case Game::InitStep::TrashBox:
+		m_trashBox = NewGO<TrashBox>(0, "trashbox");
+		m_initStep = InitStep::HeldTrashUI;
+		break;
+		/** 持っているごみの数が分かるUI*/
+	case Game::InitStep::HeldTrashUI:
+		m_heldTrashUI = NewGO<HeldTrashUI>(0, "heldtrashui");
+		/** ロード中に表示できないようにするために非アクティブにする*/
+		m_heldTrashUI->Deactivate();
+		m_initStep = InitStep::Num;
+		break;
+	case Game::InitStep::Num:
+		break;
+	}
+	return m_initStep == InitStep::Num;
+}
+
+void Game::StartGame()
+{
+/** ゲームが始まったらポーズをアクティブにする*/
+	if(m_pause)
+	{
+		m_pause->Activate();
+	}
+	/** 非表示にしていたタイマーを表示にする*/
+	if (m_timer)
+	{
+		m_timer->Activate();
+	}
+	/** 非表示にしていた達成率を表示にする*/
+	if (m_cleanRate)
+	{
+		m_cleanRate->Activate();
+	}
+
+	/** 非表示にしていたスコアを表示にする*/
+	if (m_score)
+	{
+		m_score->Activate();
+	}
+
+	/** 非表示にしていた持っているごみの数が分かるUIを表示にする*/
+	if (m_heldTrashUI)
+	{
+		m_heldTrashUI->Activate();
+	}
+	/** プレイヤーをアクティブにする*/
+	if (m_player)
+	{
+		m_player->Activate();
+	}
+
+	/** BGMはロード完了後に鳴らす*/
+	SoundManager* sm = FindGO<SoundManager>("soundmanager");
+	m_gameBGM = sm->PlayingBGM(SoundBGM::enInGameBGM, true);
 }
 
 void Game::Update()

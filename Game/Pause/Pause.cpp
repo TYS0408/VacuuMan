@@ -66,6 +66,7 @@ bool Pause::Start()
 
 void Pause::Update()
 {
+
 	if (!m_isPause)
 	{
 		if (g_pad[0]->IsTrigger(enButtonStart))

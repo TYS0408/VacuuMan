@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "LoadingScene.h"
+#include"GameScene/Game.h"
 namespace
 {
 	const char* FILEPATH = "Assets/Sprite/GameScene/Black.dds";
@@ -18,7 +19,10 @@ namespace
 	constexpr float VACUUMAN_GIF_WIDTH = 350.0f;
 	constexpr float VACUUMAN_GIF_HEIGHT = 400.0f;
 	/** Gif画像の位置*/
-	const Vector3 VACUUMAN_GIF_POS = Vector3(800.0f, -430.0f, 0.0f);
+	const Vector3 VACUUMAN_GIF_POS = Vector3(800.0f, -410.0f, 0.0f);
+
+	/** ロード画面を表示する時間*/
+	const float LOADING_TIME = 3.0f;
 }
 
 
@@ -46,6 +50,7 @@ bool LoadingScene::Start()
 
 void LoadingScene::Update()
 {
+	m_elapsedTime += g_gameTime->GetFrameDeltaTime();
 	/** Gif画像は常にループさせる*/
 	m_vacuumAnimSpriteRender.Update();
 	/** 終了した場合、リセットして再開する*/
@@ -55,6 +60,23 @@ void LoadingScene::Update()
 		m_vacuumAnimSpriteRender.Update();
 	}
 	m_spriteRender.Update();
+
+	if (!m_isLoadingEnd)
+	{
+		if (m_game == nullptr)
+		{
+			m_game = NewGO<Game>(0, "game");
+		}
+		else if (m_game->LoadStepByStep())
+		{
+			m_isLoadingEnd = true;
+		}
+	}
+	else if (m_elapsedTime >= LOADING_TIME)
+	{
+		m_game->StartGame();
+		DeleteGO(this);
+	}
 }
 
 

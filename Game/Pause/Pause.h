@@ -37,6 +37,8 @@ public:
 		return m_isPause;
 	}
 
+	
+
 private:
 	/** 選択する時の処理*/
 	void Select();
@@ -83,5 +85,6 @@ private:
 
 	/** ポーズ中かどうかのフラグ*/
 	bool m_isPause = false;
+
 };
 

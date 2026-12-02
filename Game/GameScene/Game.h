@@ -19,9 +19,34 @@ public:
 	~Game();
 	bool Start()override;
 	void Update()override;
-	void Render(RenderContext& rc)override {};
+
+	/** 1ステップずつ生成する。全部終わったらtrueを返す*/
+	bool LoadStepByStep();
+	/** ロード完了後にゲームを開始する関数*/
+	void StartGame();
 
 private:
+	/** 分割ロードするためのenum*/
+	enum class InitStep
+	{
+		Stage,
+		Pause,
+		Player,
+		GameCamera,
+		Timer,
+		Score,
+		TrashManager,
+		Dog,
+		CleanRate,
+		TrashBox,
+		HeldTrashUI,
+		Num
+	};
+	InitStep m_initStep = InitStep::Stage;
+
+	/** ゲームが始まったかどうか*/
+	bool m_isGameStart = false;
+
 	/** プレイヤー */
 	Player* m_player = nullptr;
 	/** ゲームカメラ*/
