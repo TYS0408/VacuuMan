@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include "Level3DRender/LevelRender.h"
 #include"sound/SoundSource.h"
 class Player;
 class GameCamera;
@@ -12,6 +11,7 @@ class Pause;
 class Score;
 class TrashBox;
 class HeldTrashUI;
+class CountDown;
 class Game : public IGameObject
 {
 public:
@@ -31,6 +31,7 @@ private:
 	{
 		Stage,
 		Pause,
+		CountDown,
 		Player,
 		GameCamera,
 		Timer,
@@ -75,8 +76,12 @@ private:
 	Score* m_score = nullptr;
 	/** トラッシュボックス*/
 	TrashBox* m_trashBox = nullptr;
+	/** カウントダウン*/
+	CountDown* m_countdown = nullptr;
 	/** あとどれくらいごみを吸えるかのUI*/
 	HeldTrashUI* m_heldTrashUI = nullptr;
+	/**StartGame() が呼ばれたか*/
+	bool m_isGameStarted = false;    
 
 };
 

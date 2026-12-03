@@ -4,6 +4,8 @@
 #include"GameScene/GameClear.h"
 #include"GameScene/GameOver.h"
 #include"Pause/Pause.h"
+#include"GameScene/LoadingScene.h"
+#include"CountDown/CountDown.h"
 namespace
 {
 	/** 数字の画像をロード*/
@@ -47,9 +49,12 @@ bool GameTimer::Start()
 {
 	/** ここでトラッシュマネージャーの情報を取得する*/
 	m_trashManager = FindGO<TrashManager>("trashmanager");
-
+	/** カウントダウンの情報を取得*/
+	m_countdown = FindGO<CountDown>("countdown");
 	/** ここでPauseの情報を取得*/
 	m_pause = FindGO<Pause>("pause");
+	/** ローディングシーンの情報を取得*/
+	m_loadingscene = FindGO<LoadingScene>("loadingscene");
 	for (int i = 0; i < 3; i++)
 	{
 		for (int j = 0; j < 10; j++)
@@ -65,25 +70,6 @@ bool GameTimer::Start()
 
 void GameTimer::Update()
 {
-	/** ポーズ中はタイマーを進めない*/
-	if (m_pause->GetIsPause())
-	{
-		return;
-	}
-
-	/** タイムアップ時で判定していたらタイマーを進めない*/
-	if (m_isTimeUpChecked)
-	{
-		return;
-	}
-
-	/** すでにクリア画面が出ていたらタイマーを止める*/
-	if (FindGO<GameClear>("gameclear") != nullptr)
-	{
-		return;
-	}
-
-	TextTimer();
 
 	/** 全ての画像スプライト(30個)を更新 */
 	for (int i = 0; i < 3; i++)
@@ -93,12 +79,42 @@ void GameTimer::Update()
 			m_digitSpriteRender[i][j].Update();
 		}
 	}
+	/** ポーズ中はタイマーを進めない*/
+	if (m_pause->GetIsPause())
+	{
+		return;
+	}
+
+	/** カウントダウン中はタイマーを止める*/
+	if (m_countdown->GetIsCountDown())
+	{
+		return;
+	}
+	/** タイムアップ時で判定していたらタイマーを進めない*/
+	if (m_isTimeUpChecked)
+	{
+		return;
+	}
+
+
+
+	TextTimer();
+
+	/** すでにクリア画面が出ていたらタイマーを止める*/
+	if (FindGO<GameClear>("gameclear") != nullptr)
+	{
+		return;
+	}
+
+	
 
 	/** 時間切れになったらCheckTimeUpを呼ぶ*/
 	if (m_timer <= 0.0f)
 	{
 		CheckTimeUp();
 	}
+	
+	
 }
 
 void GameTimer::TextTimer()
@@ -182,6 +198,11 @@ void GameTimer::Render(RenderContext& rc)
 {
 	/** Pause中は描画しない*/
 	if (m_pause->GetIsPause())
+	{
+		return;
+	}
+	/** フェード中は描画しない*/
+	if (m_loadingscene != nullptr && !m_loadingscene->IsFadeFinished())
 	{
 		return;
 	}

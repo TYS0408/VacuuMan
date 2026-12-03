@@ -1,6 +1,8 @@
 ﻿#pragma once
 class TrashManager;
 class Pause;
+class CountDown;
+class LoadingScene;
 class GameTimer : public IGameObject
 {
 public:
@@ -32,8 +34,12 @@ private:
 	/** 部屋の綺麗さを取得するためのTrashManager*/
 	TrashManager* m_trashManager = nullptr;
 
+	CountDown* m_countdown = nullptr;
+
 	/** ポーズ*/
 	Pause* m_pause = nullptr;
+	/** ローディングシーン*/
+	LoadingScene* m_loadingscene = nullptr;
 	/** タイムアップ判定が行われたか*/
 	bool m_isTimeUpChecked = false;
 

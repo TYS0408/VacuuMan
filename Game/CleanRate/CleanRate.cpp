@@ -2,6 +2,7 @@
 #include "CleanRate.h"
 #include"Source/Actor/Stage/TrashManager.h"
 #include"Pause/Pause.h"
+#include"GameScene/LoadingScene.h"
 #include"GameScene/GameClear.h"
 namespace
 {
@@ -80,6 +81,8 @@ bool CleanRate::Start()
 	m_trashManager = FindGO<TrashManager>("trashmanager");
 	/** ポーズの情報を取得*/
 	m_pause = FindGO<Pause>("pause");
+	/** ローディングシーンの情報を取得*/
+	m_loadingscene = FindGO<LoadingScene>("loadingscene");
 
 	/** 円形ゲージの土台*/
 	m_circleBackGroundSpriteRender.Init(CIRCLE_BACKGROUND_FILEPATH, CIRCLE_SIZE, CIRCLE_SIZE);
@@ -178,6 +181,12 @@ void CleanRate::Render(RenderContext& rc)
 {
 	/** ポーズ中は描画もしない*/
 	if (m_pause->GetIsPause())
+	{
+		return;
+	}
+
+	/** フェード中は描画も止める*/
+	if (m_loadingscene != nullptr && !m_loadingscene->IsFadeFinished())
 	{
 		return;
 	}

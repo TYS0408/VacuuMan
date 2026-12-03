@@ -86,6 +86,7 @@ void LoadingScene::Update()
 		m_fadeAlpha -= g_gameTime->GetFrameDeltaTime() / FADEOUT_TIME;
 		if (m_fadeAlpha <= 0.0f)
 		{
+			m_isFadefinish = true;
 			DeleteGO(this);
 			return;
 		}

@@ -1,5 +1,7 @@
 ﻿#pragma once
 class Pause;
+class LoadingScene;
+class CountDown;
 class Score : public IGameObject
 {
 public:
@@ -35,6 +37,10 @@ private:
 	float m_displayScore = 0.0f;
 	/** 表示用の整数*/
 	int m_displayInt = 0;
+	/** ローディングシーン*/
+	LoadingScene* m_loadingscene = nullptr;
+	/** カウントダウン*/
+	CountDown* m_countdown = nullptr;
 	/** スコアアイコン*/
 	SpriteRender m_iconSpriteRender;
 	/** スコア数字*/

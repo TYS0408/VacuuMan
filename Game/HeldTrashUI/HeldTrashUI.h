@@ -2,6 +2,7 @@
 class TrashManager;
 class TrashBox;
 class Pause;
+class LoadingScene;
 class HeldTrashUI : public IGameObject
 {
 public:
@@ -24,7 +25,8 @@ private:
 	TrashBox* m_trashBox = nullptr;
 	/**  ポーズ*/
 	Pause* m_pause = nullptr;
-
+	/** ローディングシーン*/
+	LoadingScene* m_lodingscene = nullptr;
 	int m_heldCount = 0;
 	bool m_isMaxHeld = false;
 	/** 枠*/

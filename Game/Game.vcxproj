@@ -224,6 +224,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CleanRate\CleanRate.cpp" />
+    <ClCompile Include="CountDown\CountDown.cpp" />
     <ClCompile Include="EffectManager\EffectManager.cpp" />
     <ClCompile Include="FakeTrash\FakeTrash.cpp" />
     <ClCompile Include="GameCamera\GameCamera.cpp" />
@@ -258,6 +259,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CleanRate\CleanRate.h" />
+    <ClInclude Include="CountDown\CountDown.h" />
     <ClInclude Include="EffectManager\EffectManager.h" />
     <ClInclude Include="FakeTrash\FakeTrash.h" />
     <ClInclude Include="GameCamera\GameCamera.h" />

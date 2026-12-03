@@ -11,6 +11,11 @@ public:
 	bool Start()override;
 	void Update()override;
 	void Render(RenderContext& rc)override;
+	/** フェードが終わったかどうかを取得する関数*/
+	bool IsFadeFinished()const
+	{
+		return m_isFadefinish;
+	}
 
 private:
 	/** 背景の黒い画像*/
@@ -28,5 +33,7 @@ private:
 	float m_fadeAlpha = 1.0f;
 	/** フェードしているかどうか*/
 	bool m_isFadeIn = false;
+	/** フェードが終わったかどうか*/
+	bool m_isFadefinish = false;
 };
 

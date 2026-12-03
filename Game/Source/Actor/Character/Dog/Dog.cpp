@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Dog.h"
 #include"FakeTrash/FakeTrash.h"
-
+#include"CountDown/CountDown.h"
 namespace
 {
 	/** ファイルパス*/
@@ -96,7 +96,7 @@ Dog::~Dog()
 bool Dog::Start()
 {
 	m_position = POS;
-
+	m_countdown = FindGO<CountDown>("countdown");
 	/** キャラコンの初期化*/
 	//m_characterController.Init(COLLISIOM_W, COLLISIOM_H, m_position);
 	/** 立ちアニメーションクリップを読み込む*/
@@ -267,21 +267,28 @@ void Dog::ShuffleAreaRandom()
 
 void Dog::Update()
 {
-	/** 移動*/
-	Move();
-	/** 回転*/
-	Rotation();
-
 	/** ステート管理*/
 	ManageState();
 	/** アニメーション*/
 	PlayAnimation();
+
+	
+	
+	/**	カウントダウン中は犬が動かないようにする*/
+	if (m_countdown->GetIsCountDown())
+	{
+		return;
+	}
+	/** 移動*/
+	Move();
+	/** 回転*/
+	Rotation();
 	/** 走っている間はゴミを落とす処理*/
 	UpdateDropFakeTrash();
-	
 	m_modelRender.SetPosition(m_position);
 	m_modelRender.SetRotation(m_rotation);
 	m_modelRender.Update();
+	
 }
 
 

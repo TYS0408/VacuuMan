@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Score.h"
 #include"Pause/Pause.h"
+#include"GameScene/LoadingScene.h"
 namespace
 {
 	/** 数字の画像ファイルパス*/
@@ -42,7 +43,10 @@ namespace
 
 bool Score::Start()
 {
+	/** ポーズの情報を取得*/
 	m_pause = FindGO<Pause>("pause");
+	/** ローディングシーンの情報を取得*/
+	m_loadingscene = FindGO<LoadingScene>("loadingscene");
 	/** アイコン*/
 	m_iconSpriteRender.Init(ICON_FILEPATH, ICON_W, ICON_H);
 	m_iconSpriteRender.SetPosition(ICON_POS);
@@ -107,8 +111,14 @@ void Score::Update()
 }
 void Score::Render(RenderContext& rc)
 {
-	/** ポーズ中は描画を止める*/
+	/** ポーズ中は描画しない*/
 	if (m_pause != nullptr && m_pause->GetIsPause())
+	{
+		return;
+	}
+
+	/** フェード中は描画をしない*/
+	if (m_loadingscene != nullptr && !m_loadingscene->IsFadeFinished())
 	{
 		return;
 	}

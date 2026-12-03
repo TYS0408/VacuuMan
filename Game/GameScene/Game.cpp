@@ -12,6 +12,7 @@
 #include"Score/Score.h"
 #include"TrashBox/TrashBox.h"
 #include"HeldTrashUI/HeldTrashUI.h"
+#include"CountDown/CountDown.h";
 
 Game::Game()
 {
@@ -31,6 +32,7 @@ Game::~Game()
 	DeleteGO(m_trashBox);
 	DeleteGO(m_heldTrashUI);
 	DeleteGO(m_gameBGM);
+	DeleteGO(m_countdown);
 	if (m_pause != nullptr)
 	{
 		DeleteGO(m_pause);
@@ -57,6 +59,13 @@ bool Game::LoadStepByStep()
 		m_pause = NewGO<Pause>(0, "pause");
 		/** ポーズはロード中に表示できないようにするために非アクティブにする*/
 		m_pause->Deactivate();
+		m_initStep = InitStep::CountDown;
+		break;
+	case Game::InitStep::CountDown:
+		/** カウントダウン*/
+		m_countdown = NewGO<CountDown>(0, "countdown");
+		/** カウントダウンもロード中に表示しない*/
+		m_countdown->Deactivate();
 		m_initStep = InitStep::Player;
 		break;
 		/** プレイヤー*/
@@ -162,6 +171,11 @@ void Game::StartGame()
 	if (m_player)
 	{
 		m_player->Activate();
+	}
+	/** カウントダウンをアクティブにする*/
+	if (m_countdown)
+	{
+		m_countdown->Activate();
 	}
 
 	/** BGMはロード完了後に鳴らす*/

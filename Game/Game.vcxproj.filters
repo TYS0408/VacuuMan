@@ -61,6 +61,9 @@
     <Filter Include="HeldTrashUI">
       <UniqueIdentifier>{f84ad5fb-9091-4c0f-b0b1-df7ef6d61a76}</UniqueIdentifier>
     </Filter>
+    <Filter Include="CountDown">
+      <UniqueIdentifier>{e4762de8-4bde-4da1-99cd-edabf58e17d6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -143,6 +146,9 @@
     <ClCompile Include="GameScene\LoadingScene.cpp">
       <Filter>GameScene</Filter>
     </ClCompile>
+    <ClCompile Include="CountDown\CountDown.cpp">
+      <Filter>CountDown</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -223,6 +229,9 @@
     </ClInclude>
     <ClInclude Include="GameScene\LoadingScene.h">
       <Filter>GameScene</Filter>
+    </ClInclude>
+    <ClInclude Include="CountDown\CountDown.h">
+      <Filter>CountDown</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

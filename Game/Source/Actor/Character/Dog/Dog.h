@@ -3,6 +3,7 @@
 #include<vector>
 #include<array>
 class FakeTrash;
+class CountDown;
 class Dog : public Character
 {
 public:
@@ -54,8 +55,6 @@ private:
 
 private:
 	ModelRender m_modelRender;
-
-	//CharacterController m_characterController;
 	/** 現在の位置*/
 	Vector3 m_position = Vector3::Zero;
 	/** 目標地点*/
@@ -66,6 +65,8 @@ private:
 	Vector3 m_moveDir = Vector3::Zero;
 	/** 回転*/
 	Quaternion m_rotation = Quaternion::Identity;
+	/** カウントダウン*/
+	CountDown* m_countdown = nullptr;
 	/** 到着後の待機時間*/
 	float m_waitTimer = 0.0f;
 	/** 次にゴミを落とすまでのタイマー*/

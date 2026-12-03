@@ -284,7 +284,7 @@ void Title::UpdateFadeOut()
 	/** 真っ暗になったらゲームへ */
 	if (t >= 1.0f)
 	{
-		m_loadingScene = NewGO<LoadingScene>(0, "loadingScene");
+		m_loadingScene = NewGO<LoadingScene>(0, "loadingscene");
 		DeleteGO(this);
 	}
 }

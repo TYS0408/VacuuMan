@@ -3,6 +3,7 @@
 #include"Source/Actor/Stage/TrashManager.h"
 #include"Pause/Pause.h"
 #include"TrashBox/TrashBox.h"
+#include"GameScene/LoadingScene.h"
 namespace
 {
 	/** ファイルパス*/
@@ -10,8 +11,6 @@ namespace
 	const char* FRAME_FILEPATH = "Assets/Sprite/TrashUI/TrashFream.dds";
 	/** 文字*/
 	const char* WORD_FILEPATH = "Assets/Sprite/TrashUI/TrashNumber_Word.dds";
-	/** アイコン*/
-	const char* ICON_FILEPATH = "Assets/Sprite/TrashUI/TrashIcon.dds";
 	/**空(灰色)のアイコン */
 	const char* EMPTY_FILEPATH = "Assets/Sprite/TrashUI/NotTrashUI.dds";
 	/** 所持(青色)のアイコン*/
@@ -50,10 +49,14 @@ namespace
 
 bool HeldTrashUI::Start()
 {
-	/** それぞれの情報を取得*/
+	/** トラッシュマネージャーの情報を取得*/
 	m_trashManager = FindGO<TrashManager>("trashmanager");
+	/** ゴミ箱の情報を取得*/
 	m_trashBox = FindGO<TrashBox>("trashbox");
+	/** ポーズの情報を取得*/
 	m_pause = FindGO<Pause>("pause");
+	/** ローディングの情報を取得*/
+	m_lodingscene = FindGO<LoadingScene>("loadingscene");
 	/** 枠の初期化*/
 	m_frameSpriteRender.Init(FRAME_FILEPATH, FRAME_W, FRAME_H);
 	m_frameSpriteRender.SetPosition(FRAME_POS);
@@ -63,11 +66,6 @@ bool HeldTrashUI::Start()
 	m_wordSpriteRender.Init(WORD_FILEPATH, WORD_W, WORD_H);
 	m_wordSpriteRender.SetPosition(WORD_POS);
 	m_wordSpriteRender.Update();
-
-	/** アイコン*/
-	m_iconSpriteRender.Init(ICON_FILEPATH, ICON_W, ICON_H);
-	m_iconSpriteRender.SetPosition(ICON_POS);
-	m_iconSpriteRender.Update();
 
 	/** Aボタン*/
 	m_abuttanSpriteRender.Init(ABUTTAN_FILEPATH, ABUTTAN_W, ABUTTAN_H);
@@ -133,7 +131,13 @@ void HeldTrashUI::Update()
 
 void HeldTrashUI::Render(RenderContext& rc)
 {
+	/** ポーズ中は描画を止める*/
 	if (m_pause != nullptr && m_pause->GetIsPause())
+	{
+		return;
+	}
+	/** フェード中は描画を止める*/
+	if (m_lodingscene != nullptr && !m_lodingscene->IsFadeFinished())
 	{
 		return;
 	}
@@ -153,8 +157,6 @@ void HeldTrashUI::Render(RenderContext& rc)
 	}
 	/** 文字の描画*/
 	m_wordSpriteRender.Draw(rc);
-	/** アイコンの描画*/
-	m_iconSpriteRender.Draw(rc);
 	if (m_isShowAbuttan)
 	{
 		m_abuttanSpriteRender.Draw(rc);

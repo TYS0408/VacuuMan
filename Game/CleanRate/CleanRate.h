@@ -1,5 +1,7 @@
 ﻿#pragma once
 class TrashManager;
+class CountDown;
+class LoadingScene;
 class Pause;
 
 
@@ -40,6 +42,11 @@ private:
 	TrashManager* m_trashManager = nullptr;
 	/** ポーズ*/
 	Pause* m_pause = nullptr;
+
+	/** カウントダウン*/
+	CountDown* m_countdown = nullptr;
+	/** ローディングシーン*/
+	LoadingScene* m_loadingscene = nullptr;
 	/** 表示中の%*/
 	 int m_displayPercent = 0;
 	 /** 表示中の割合*/

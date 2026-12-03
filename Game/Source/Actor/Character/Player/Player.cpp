@@ -2,6 +2,7 @@
 #include "Player.h"
 #include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
 #include"Pause/Pause.h"
+#include"CountDown/CountDown.h"
 namespace
 {
 	/** プレイヤーモデルのファイルパス*/
@@ -68,6 +69,8 @@ bool Player::Start()
 	m_vaccumCleaner = NewGO<VaccumCleaner>(0, "vaccumcleaner");
 
 	m_pause = FindGO<Pause>("pause");
+	m_countdown = FindGO<CountDown>("countdown");
+	
 	UpdateVaccumCleaner();
 
 	return true;
@@ -76,6 +79,14 @@ bool Player::Start()
 
 void Player::Update()
 {
+	/** ステート*/
+	ManageState();
+	/** アニメーション更新*/
+	PlayAnimation();
+	m_playerModelRender.Update();
+
+	
+
 	/** ポーズ中は処理を止める*/
 	if(m_pause->GetIsPause())
 	{
@@ -87,21 +98,20 @@ void Player::Update()
 		}
 		return;
 	}
+
+	/** カウントダウン中は処理を止めて操作できないようにする*/
+	if (m_countdown->GetIsCountDown())
+	{
+		return;
+	}
 	/** 回転*/
 	Rotation();
 	/** 移動*/
 	Move();
-	/** ステート*/
-	ManageState();
-	/** アニメーション更新*/
-	PlayAnimation();
-	m_playerModelRender.Update();
-
 	/** 移動後の座標・回転に掃除機を合わせる*/
 	UpdateVaccumCleaner();
 
 	UpdateSuctionState();
-
 
 }
 

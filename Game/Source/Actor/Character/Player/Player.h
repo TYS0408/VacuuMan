@@ -3,6 +3,7 @@
 #include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
 /**　プレイヤークラス*/
 class Pause;
+class CountDown;
 class Player : public Character
 {
 public:
@@ -52,6 +53,8 @@ private:
 
 	/** ポーズ*/
 	Pause* m_pause = nullptr;
+	/** カウントダウン*/
+	CountDown* m_countdown = nullptr;
 	/** プレイヤーの回転*/
 	Quaternion m_rotation = Quaternion::Identity;
 	/** プレイヤーの移動速度*/
