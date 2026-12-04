@@ -13,8 +13,11 @@ public:
 	bool Start()override;
 	void Update()override;
 	void Render(RenderContext& rc)override;
-	
-
+private:
+	/** ゴミ箱の上に出ているAボタンの上下移動処理*/
+	void MoveAbuttan();
+	/** ゴミ箱の上に出すアイコンの処理*/
+	void MoveUI();
 
 private:
 	/** スロット数(TrashManagerの上限と同じ値)*/
@@ -41,10 +44,16 @@ private:
 	SpriteRender m_fillSpriteRender[SLOT_NUM];
 	/** ゴミ箱に近づいたときに出すAボタン*/
 	SpriteRender m_abuttanSpriteRender;
+	/** ゴミ箱の上に出すUI*/
+	SpriteRender m_trashUISpriteRender;
+
 	/** Aボタンを描画するかどうか*/
 	bool m_isShowAbuttan = false; 
 	/** Aボタンの上下移動の経過時間*/
 	float m_abuttanTimer = 0.0f;
+
+	/** ゴミ箱の上に出すUIの上下移動の経過時間*/
+	float m_trashUITimer = 0.0f;
 	
 };
 

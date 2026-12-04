@@ -17,7 +17,8 @@ namespace
 	const char* FILLED_FILEPATH = "Assets/Sprite/TrashUI/TrashUI.dds";
 	/**ゴミ箱に近づいたときに出すAボタン*/
 	const char* ABUTTAN_FILEPATH = "Assets/Sprite/TrashUI/Abuttan.dds";
-
+	/**ゴミ箱の上に出すUI*/
+	const char* TRASHUI_FILEPATH = "Assets/Sprite/TrashUI/TrashIcon.dds";
 	/** 枠*/
 	constexpr float FRAME_W = 700.0f;
 	constexpr float FRAME_H = 200.0f;
@@ -32,10 +33,10 @@ namespace
 	constexpr float WORD_H = 50.0f;
 	const Vector3 WORD_POS = Vector3(640.0f, -370.0f, 0.0f);
 
-	/** 大きい目印アイコン*/
+	/** ゴミ箱の上に出すUIアイコン*/
 	constexpr float ICON_W = 100.0f;
 	constexpr float ICON_H = 100.0f;
-	const Vector3 ICON_POS = Vector3(270.0f, -450.0f, 0.0f);
+	const Vector3 ICON_POS = Vector3(-550.0f, 250.0f, 0.0f);
 	/** Aボタン*/
 	constexpr float ABUTTAN_W = 100.0f;
 	constexpr float ABUTTAN_H = 75.0f;
@@ -44,6 +45,10 @@ namespace
 	constexpr float ABUTTAN_MOVE_RANGE = 10.0f;
 	/** Aボタンの上下移動の速さ*/
 	constexpr float ABUTTAN_MOVE_SPEED = 5.0f;
+	/** ゴミ箱の上に出すUIの上下移動の幅*/
+	constexpr float TRASHUI_MOVE_RANGE = 10.0f;
+	/** ゴミ箱の上に出すUIの上下移動の速さ*/
+	constexpr float TRASHUI_MOVE_SPEED = 5.0f;
 
 }
 
@@ -71,6 +76,11 @@ bool HeldTrashUI::Start()
 	m_abuttanSpriteRender.Init(ABUTTAN_FILEPATH, ABUTTAN_W, ABUTTAN_H);
 	m_abuttanSpriteRender.SetPosition(ABUTTAN_POS);
 	m_abuttanSpriteRender.Update();
+
+	/** ゴミ箱の上に出すUI*/
+	m_trashUISpriteRender.Init(TRASHUI_FILEPATH, ICON_W, ICON_H);
+	m_trashUISpriteRender.SetPosition(ICON_POS);
+	m_trashUISpriteRender.Update();
 
 	/** 枠の中心から左右対称に10個並べる*/
 	const float startX = FRAME_POS.x - SLOT_SPACING * (SLOT_NUM - 1) * 0.5f;
@@ -101,9 +111,19 @@ void HeldTrashUI::Update()
 	{
 		return;
 	}
-	/** 持っている個数を*heldCountに教える*/
-	m_heldCount = m_trashManager->GetHeldTrashCount();
+	/** Aボタンをゴミ箱の上で上下に動かす関数*/
+	MoveAbuttan();
+
+	/** ゴミ箱の上に出すUIの処理*/
+	MoveUI();
 	
+}
+
+void HeldTrashUI::MoveAbuttan()
+{
+	/** 持っている個数をm_heldCountに教える*/
+	m_heldCount = m_trashManager->GetHeldTrashCount();
+
 	/** ゴミを一個以上持っていて、ゴミ箱の近くに居たらAボタンのUIを出すようにする*/
 	m_isShowAbuttan = m_heldCount > 0 && m_trashBox != nullptr && m_trashBox->IsPlayerNear();
 
@@ -127,7 +147,28 @@ void HeldTrashUI::Update()
 	}
 }
 
+void HeldTrashUI::MoveUI()
+{
 
+	if (!m_isShowAbuttan)
+	{
+		/** 表示している間だけ時間を進める*/
+		m_trashUITimer += g_gameTime->GetFrameDeltaTime();
+		/** sinfは-1～1を返すので、幅をかけて基準位置に足すことで
+		上下に動く距離にする*/
+		Vector3 pos = ICON_POS;
+		/** m_abuttanTimer * ABUTTAN_MOVE_SPEED　=経過時間に速さをかけた値*/
+
+		pos.y += sinf(m_trashUITimer *TRASHUI_MOVE_SPEED) * TRASHUI_MOVE_RANGE;
+		m_trashUISpriteRender.SetPosition(pos);
+		m_trashUISpriteRender.Update();
+	}
+	else
+	{
+		/** 非表示になったらリセット。次に出す時は基準位置から動き始める*/
+		m_trashUITimer = 0.0f;
+	}
+}
 
 void HeldTrashUI::Render(RenderContext& rc)
 {
@@ -160,5 +201,9 @@ void HeldTrashUI::Render(RenderContext& rc)
 	if (m_isShowAbuttan)
 	{
 		m_abuttanSpriteRender.Draw(rc);
+	}
+	else
+	{
+		m_trashUISpriteRender.Draw(rc);
 	}
 }
