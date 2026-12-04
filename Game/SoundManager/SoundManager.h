@@ -12,6 +12,7 @@ enum SoundBGM
 enum SoundSE
 {
 	enChoiceSE,
+	enCountDownSE,
 	enSENum,
 };
 

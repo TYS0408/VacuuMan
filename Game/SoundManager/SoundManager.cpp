@@ -18,6 +18,7 @@ namespace
 	const char* SE_FILENAME_LIST[enSENum] =
 	{
 		"ChoiceSE",
+		"CountDownSE"
 	};
 }
 

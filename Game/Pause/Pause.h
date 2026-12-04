@@ -81,7 +81,6 @@ private:
 	SoundManager* m_choiceSound = nullptr;
 
 	SoundSource* p_chiceSE = nullptr;
-	SoundSource* p_DecisionSE = nullptr;
 
 	/** ポーズ中かどうかのフラグ*/
 	bool m_isPause = false;

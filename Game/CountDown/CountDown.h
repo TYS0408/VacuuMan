@@ -1,5 +1,6 @@
 ﻿#pragma once
 class LoadingScene;
+class SoundManager;
 class CountDown : public IGameObject
 {
 public:
@@ -43,6 +44,14 @@ private:
 	int m_step = 0;
 	/** カウントダウンが進行中かどうかのフラグ*/
 	bool m_isCountDown = true;
+	/** サウンドマネージャー*/
+	SoundManager* m_soundmanager = nullptr;
+	/** サウンドソース*/
+	SoundSource* m_countdownSE = nullptr;
+	/** 前フレームのステップ*/
+	int m_prevStep = -1;
+	/** カウントダウンSEを一度だけ流すためのSE*/
+	bool m_iscountDownSE = false;
 
 
 };
