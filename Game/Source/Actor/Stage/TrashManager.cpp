@@ -4,6 +4,7 @@
 #include"Stage.h"
 #include"Source/Actor/Character/Player/Player.h"
 #include"Score/Score.h"
+#include"SoundManager/SoundManager.h"
 
 namespace
 {
@@ -244,6 +245,7 @@ bool TrashManager::SpawnTrash(EnArea area)
 
 bool TrashManager::Start()
 {
+	m_soundManager = FindGO<SoundManager>("soundmanager");
 	m_score = FindGO<Score>("score");
 	/** 乱数のもとになるシード値を設定する*/
 	m_random.seed(std::random_device{}());
@@ -336,6 +338,10 @@ void TrashManager::UpdateSuction()
 		/** ゴミとの距離が40以下になったら*/
 		if (distance <= ABSORB_DISTANCE)
 		{
+			if (m_soundManager != nullptr)
+			{
+				m_SuctionSE = m_soundManager->PlayingSE(enSuctionSE, false);
+			}
 			/** 達成率・スコアは捨てた時に反映するので、所持リストに入れる*/
 			m_heldTrashList.push_back({ trash->GetTrashType(),trash->GetCleanPoint()});
 
@@ -500,6 +506,12 @@ int TrashManager::DiscardHeldTrash()
 	/** 所持リストの中身を一個ずつ取り出し、heldとして扱う*/
 	for (const HeldTrashInfo& held : m_heldTrashList)
 	{
+		if (m_soundManager != nullptr)
+		{
+			m_trashDustSE = m_soundManager->PlayingSE(enTrashDustSE, false);
+		}
+		
+
 		/** 達成率に反映*/
 		m_currentCleanPoint += held.cleanPoint;
 		/** スコアに反映*/

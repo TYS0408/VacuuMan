@@ -78,10 +78,13 @@ private:
 	/**	サウンドポーズ*/
 	SoundPause* m_soundPause = nullptr;
 	/**サウンドマネージャー*/
-	SoundManager* m_choiceSound = nullptr;
-
-	SoundSource* p_chiceSE = nullptr;
-
+	SoundManager* m_soundManager = nullptr;
+	/** 選択しているときのSE*/
+	SoundSource* m_chiceSE = nullptr;
+	/** Pauseを開く時のSE*/
+	SoundSource* m_pauseSE = nullptr;
+	/** 決定する時のSE */
+	SoundSource* m_DecisionSE = nullptr;
 	/** ポーズ中かどうかのフラグ*/
 	bool m_isPause = false;
 

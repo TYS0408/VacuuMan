@@ -157,6 +157,11 @@ void Title::FadeUI()
 
 void Title::UpdateBlink()
 {
+	if (m_soundManager != nullptr&&!m_isSE)
+	{
+		pressAButtanSE = m_soundManager->PlayingSE(enGameStartSE, false);
+		m_isSE = true;
+	}
 	const float dt = g_gameTime->GetFrameDeltaTime();
 	m_stateTimer += dt;
 

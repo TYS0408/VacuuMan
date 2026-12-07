@@ -2,6 +2,7 @@
 #include"AnimSpriteRender.h"
 class Game;
 class Pause;
+class SoundManager;
 class LoadingScene : public IGameObject
 {
 public:
@@ -25,6 +26,10 @@ private:
 	/** GIFの連番ファイルパス*/
 	std::vector<std::string>m_vacuumGifPaths;
 	Game* m_game = nullptr;
+
+	SoundManager* m_soundmanager = nullptr;
+
+	SoundSource* m_LoadingBGM = nullptr;
 	/** ロード画面が終わったかどうかのフラグ*/
 	bool m_isLoadingEnd = false;
 	/** ロード画面を表示する時間*/

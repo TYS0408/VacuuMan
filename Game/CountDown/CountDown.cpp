@@ -44,7 +44,7 @@ CountDown::~CountDown()
 bool CountDown::Start()
 {
 	m_loadingscene = FindGO<LoadingScene>("loadingscene");
-	m_soundmanager = FindGO<SoundManager>("soundmanager");
+	m_soundManager = FindGO<SoundManager>("soundmanager");
 	for (int i = 0; i < enStep_Num; i++)
 	{
 		/** GOの時はGO!の文字を出す*/
@@ -103,9 +103,9 @@ void CountDown::InCountDown()
 	{
 		m_prevStep = m_step;
 		/** SEは一回だけ鳴らす*/
-		if (!m_iscountDownSE&&m_soundmanager != nullptr)
+		if (!m_iscountDownSE&&m_soundManager != nullptr)
 		{
-			m_countdownSE = m_soundmanager->PlayingSE(enCountDownSE, false);
+			m_countdownSE = m_soundManager->PlayingSE(enCountDownSE, false);
 			m_iscountDownSE = true;
 		}
 

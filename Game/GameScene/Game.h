@@ -12,6 +12,7 @@ class Score;
 class TrashBox;
 class HeldTrashUI;
 class CountDown;
+class Cage;
 class Game : public IGameObject
 {
 public:
@@ -24,8 +25,9 @@ public:
 	bool LoadStepByStep();
 	/** ロード完了後にゲームを開始する関数*/
 	void StartGame();
-
-private:
+	/** BGMを一時停止して停止した場所からBGMを再生する関数*/
+	void PauseGameBGM();
+	void ResumeGameBGM();
 	/** 分割ロードするためのenum*/
 	enum class InitStep
 	{
@@ -41,6 +43,7 @@ private:
 		CleanRate,
 		TrashBox,
 		HeldTrashUI,
+		Cage,
 		Num
 	};
 	InitStep m_initStep = InitStep::Stage;
@@ -80,6 +83,8 @@ private:
 	CountDown* m_countdown = nullptr;
 	/** あとどれくらいごみを吸えるかのUI*/
 	HeldTrashUI* m_heldTrashUI = nullptr;
+	/** ケージ*/
+	Cage* m_cage = nullptr;
 	/**StartGame() が呼ばれたか*/
 	bool m_isGameStarted = false;    
 

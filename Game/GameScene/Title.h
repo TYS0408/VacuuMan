@@ -65,6 +65,10 @@ private:
 	SoundManager* m_soundManager = nullptr;
 	/** タイトルのBGM*/
 	SoundSource* m_titleBGM = nullptr;
+	/** タイトルのSE*/
+	SoundSource* pressAButtanSE = nullptr;
+	/** SEを一度だけ流すフラグ*/
+	bool m_isSE = false;
 	/** LoadingScene */
 	LoadingScene* m_loadingScene = nullptr;
 	/** フェードインタイマー*/

@@ -3,6 +3,7 @@
 #include"Source/Actor/VaccumCleaner/VaccumCleaner.h"
 #include"Pause/Pause.h"
 #include"CountDown/CountDown.h"
+#include"SoundManager/SoundManager.h"
 namespace
 {
 	/** プレイヤーモデルのファイルパス*/
@@ -44,6 +45,11 @@ Player::Player()
 
 Player::~Player()
 {
+	if (m_VacuumSE != nullptr && m_soundManager != nullptr)
+	{
+		m_soundManager->StopSE(m_VacuumSE);
+		m_VacuumSE = nullptr;
+	}
 	if (m_vaccumCleaner != nullptr)
 	{
 		DeleteGO(m_vaccumCleaner);
@@ -53,7 +59,7 @@ Player::~Player()
 
 bool Player::Start()
 {
-
+	m_soundManager = FindGO<SoundManager>("soundmanager");
 	/** 初期座標を設定*/
 	m_transform.SetPosition(PLAYER_START_POSITION);
 	/** キャラクターコントローラーを初期化する。幅・高さ・初期座標を渡す */
@@ -92,6 +98,13 @@ void Player::Update()
 	{
 		/** ポーズ中に吸い込みの処理が残らないようにする*/
 		m_isSuctioning = false;
+		m_isPrevSuctioning = false;
+		if (m_VacuumSE != nullptr && m_soundManager != nullptr)
+		{
+			m_soundManager->StopSE(m_VacuumSE);
+			m_VacuumSE = nullptr;
+		}
+
 		if (m_vaccumCleaner != nullptr)
 		{
 			m_vaccumCleaner->StopSuction();
@@ -122,6 +135,7 @@ void Player::UpdateSuctionState()
 	const bool isPressRT = g_pad[0]->IsPress(enButtonRB2);
 	m_isSuctioning =isPressRT;
 
+
 	if (m_vaccumCleaner == nullptr)
 	{
 		return;
@@ -131,12 +145,25 @@ void Player::UpdateSuctionState()
 	if (m_isSuctioning)
 	{
 		m_vaccumCleaner->StartSuction();
+		/** 掃除機のSEを流す*/
+		if(!m_isPrevSuctioning&&m_soundManager!=nullptr)
+		{
+			m_VacuumSE = m_soundManager->PlayingSE(enVacuumSE, true);
+		}
+		
 	}
-
 	else
 	{
 		m_vaccumCleaner->StopSuction();
+		/** 離した瞬間SEを止める*/
+		if(m_isPrevSuctioning&&m_soundManager!=nullptr)
+		{
+			m_soundManager->StopSE(m_VacuumSE);
+			m_VacuumSE = nullptr;
+		}
 	}
+	/** 最後に前フレームの状態を更新*/
+	m_isPrevSuctioning = m_isSuctioning;
 }
 
 void Player::Move()

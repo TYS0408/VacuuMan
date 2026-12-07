@@ -58,7 +58,7 @@ bool Pause::Start()
 
 	/** ゲームの情報を取得*/
 	m_game = FindGO<Game>("game");
-	m_choiceSound = FindGO<SoundManager>("soundmanager");
+	m_soundManager = FindGO<SoundManager>("soundmanager");
 	m_isPause = false;
 	return true;
 }
@@ -66,7 +66,6 @@ bool Pause::Start()
 
 void Pause::Update()
 {
-
 	if (!m_isPause)
 	{
 		if (g_pad[0]->IsTrigger(enButtonStart))
@@ -81,12 +80,12 @@ void Pause::Update()
 	if (g_pad[0]->IsTrigger(enButtonDown))
 	{
 		m_countNumber++;
-		p_chiceSE = m_choiceSound->PlayingSE(SoundSE::enChoiceSE, false);
+		m_chiceSE = m_soundManager->PlayingSE(SoundSE::enChoiceSE, false);
 	}
 	if (g_pad[0]->IsTrigger(enButtonUp))
 	{
 		m_countNumber--;
-		p_chiceSE = m_choiceSound->PlayingSE(SoundSE::enChoiceSE, false);
+		m_chiceSE = m_soundManager->PlayingSE(SoundSE::enChoiceSE, false);
 	}
 	/** 選択*/
 	Choice();
@@ -114,9 +113,15 @@ void Pause::Choice()
 
 void Pause::Select()
 {
+	
 	/** 決定ボタンが押された場合の処理*/
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
+		/** 決定SEを再生(分岐の前に鳴らす) */
+		if (m_soundManager != nullptr)
+		{
+			m_DecisionSE = m_soundManager->PlayingSE(enGameStartSE, false);
+		}
 		/** 選択している場所の番号が0だったら*/
 		if (m_countNumber == 0)
 		{
@@ -150,12 +155,21 @@ void Pause::Open()
 {
 	/** Pause中はフラグをtrueにしてm_countNumberを初期化する*/
 	m_isPause = true;
+	/** ポーズ中はBGMを一時停止しておく*/
+	m_game->PauseGameBGM();
+	if (m_soundManager != nullptr)
+	{
+		m_pauseSE = m_soundManager->PlayingSE(enStartPauseSE, false);
+		
+	}
 	m_countNumber = 0;
 }
 
 void Pause::Close()
 {
 	m_isPause = false;
+	/** 一時停止していた位置からBGMを再生する。*/
+	m_game->ResumeGameBGM();
 }
 
 void Pause::Render(RenderContext& rc)

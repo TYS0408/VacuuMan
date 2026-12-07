@@ -13,6 +13,7 @@
 #include"TrashBox/TrashBox.h"
 #include"HeldTrashUI/HeldTrashUI.h"
 #include"CountDown/CountDown.h";
+#include"Cage.h"
 
 Game::Game()
 {
@@ -33,6 +34,7 @@ Game::~Game()
 	DeleteGO(m_heldTrashUI);
 	DeleteGO(m_gameBGM);
 	DeleteGO(m_countdown);
+	DeleteGO(m_cage);
 	if (m_pause != nullptr)
 	{
 		DeleteGO(m_pause);
@@ -130,6 +132,10 @@ bool Game::LoadStepByStep()
 		m_heldTrashUI = NewGO<HeldTrashUI>(0, "heldtrashui");
 		/** ロード中に表示できないようにするために非アクティブにする*/
 		m_heldTrashUI->Deactivate();
+		m_initStep = InitStep::Cage;
+		break;
+	case Game::InitStep::Cage:
+		m_cage = NewGO<Cage>(0, "cage");
 		m_initStep = InitStep::Num;
 		break;
 	case Game::InitStep::Num:
@@ -182,7 +188,16 @@ void Game::StartGame()
 	SoundManager* sm = FindGO<SoundManager>("soundmanager");
 	m_gameBGM = sm->PlayingBGM(SoundBGM::enInGameBGM, true);
 }
-
+void Game::PauseGameBGM()
+{
+	SoundManager* sm = FindGO<SoundManager>("soundmanager");
+	if (sm && m_gameBGM) { sm->PauseBGM(m_gameBGM); }
+}
+void Game::ResumeGameBGM()
+{
+	SoundManager* sm = FindGO<SoundManager>("soundmanager");
+	if (sm && m_gameBGM) { sm->ResumeBGM(m_gameBGM); }
+}
 void Game::Update()
 {
 	

@@ -6,13 +6,28 @@ enum SoundBGM
 	enTitleBGM,
 	/** インゲームBGM*/
 	enInGameBGM,
+	/**ロードBGM*/
+	enLoadBGM,
+
 	enBGMNum
 };
 
 enum SoundSE
 {
+	/**選択SE*/
 	enChoiceSE,
+	/** カウントダウンSE*/
 	enCountDownSE,
+	/** Game開始SE*/
+	enGameStartSE,
+	/** ポーズに入るときのSE*/
+	enStartPauseSE,
+	/** 吸い込みが完了した時のSE*/
+	enSuctionSE,
+	/**掃除機で吸い込むときのSE */
+	enVacuumSE,
+	/** ゴミを捨てるときのSE*/
+	enTrashDustSE,
 	enSENum,
 };
 
@@ -32,6 +47,11 @@ public:
 
 	/** BGMを停止して削除する関数*/
 	void StopBGM(SoundSource * bgm);
+	/** SEを停止して削除する関数*/
+	void StopSE(SoundSource* se);
+	/** ポーズ中にBGMを止めてPauseを抜けたら止めていたBGMを再生する関数*/
+	void PauseBGM(SoundSource* bgm);
+	void ResumeBGM(SoundSource* bgm);
 public:
 	/** BGMの音量 */
 	float m_bgmVolume = 0.5f;
@@ -43,6 +63,8 @@ public:
 
 	/** 今鳴っているBGM*/
 	SoundSource* m_nowBGM = nullptr;
+	/** 今鳴っているSE*/
+	SoundSource* m_nowSE = nullptr;
 	/** SEの数 */
 	uint8_t m_seCount = 0;
 };

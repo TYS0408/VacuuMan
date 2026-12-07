@@ -10,6 +10,7 @@ namespace
 	{
 		"TitleBGM",
 		"InGameBGM",
+		"LoadBGM",
 	};
 
 	/**SE*/
@@ -18,7 +19,12 @@ namespace
 	const char* SE_FILENAME_LIST[enSENum] =
 	{
 		"ChoiceSE",
-		"CountDownSE"
+		"CountDownSE",
+		"GameStartSE",
+		"StartPauseSE",
+		"SuctionSE",
+		"VacuumSE",
+		"TrashDustSE",
 	};
 }
 
@@ -99,4 +105,36 @@ void SoundManager::StopBGM(SoundSource * bgm)
 	DeleteGO(bgm);
 	bgm = nullptr;
 
+}
+
+void SoundManager::StopSE(SoundSource * se)
+{
+	if (se == nullptr)
+	{
+		return;
+	}
+	/** 管理中のSEだったら、ポインタを無効化する*/
+	if (m_nowSE == se)
+	{
+		m_nowSE = nullptr;
+	}
+	DeleteGO(se);
+	se = nullptr;
+}
+
+void SoundManager::PauseBGM(SoundSource* bgm)
+{
+	if (bgm != nullptr)
+	{
+		bgm->Pause();
+	}
+}
+
+void SoundManager::ResumeBGM(SoundSource* bgm)
+{
+	if (bgm != nullptr && bgm->GetXAudio2SourceVoice() != nullptr)
+	{
+		/** Stop()で止めた位置から再開する */
+		bgm->GetXAudio2SourceVoice()->Start(0);
+	}
 }

@@ -4,6 +4,7 @@
 /**　プレイヤークラス*/
 class Pause;
 class CountDown;
+class SoundManager;
 class Player : public Character
 {
 public:
@@ -59,6 +60,10 @@ private:
 	Quaternion m_rotation = Quaternion::Identity;
 	/** プレイヤーの移動速度*/
 	Vector3 m_moveSpeed = Vector3::Zero;
+	/** サウンドマネージャー*/
+	SoundManager* m_soundManager = nullptr;
+	/** 掃除器が作動しているときのSE*/
+	SoundSource* m_VacuumSE = nullptr;
 	/** ステート*/
 	uint8_t m_state = 0;
 	enum enAnimationClip
@@ -71,4 +76,6 @@ private:
 
 	/** 吸引中かどうか*/
 	bool m_isSuctioning = false;
+	/**前フレームの吸引状態*/
+	bool m_isPrevSuctioning = false;
 };

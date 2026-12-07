@@ -1,5 +1,6 @@
 ﻿#pragma once
 class TrashManager;
+class SoundManager;
 class TrashBox : public IGameObject
 {
 public:

@@ -45,7 +45,7 @@ private:
 	/** カウントダウンが進行中かどうかのフラグ*/
 	bool m_isCountDown = true;
 	/** サウンドマネージャー*/
-	SoundManager* m_soundmanager = nullptr;
+	SoundManager* m_soundManager = nullptr;
 	/** サウンドソース*/
 	SoundSource* m_countdownSE = nullptr;
 	/** 前フレームのステップ*/

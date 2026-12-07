@@ -184,11 +184,11 @@ bool SoundPause::Start()
 	/** pauseの情報を取得*/
 	m_pause = FindGO<Pause>("pause");
 	/** サウンドマネージャーの情報を取得*/
-	m_choiceSound = FindGO<SoundManager>("soundmanager");
+	m_soundManager = FindGO<SoundManager>("soundmanager");
 	/** SoundPauseクラスが生成されたときに
 	 *  SoundManagerの音量を参考にしてBGM,SEに反映 */
-	m_bgmStep = static_cast<int>(m_choiceSound->m_bgmVolume * MAX_STEP + 0.5f);
-	m_seStep = static_cast<int>(m_choiceSound->m_seVolume * MAX_STEP + 0.5f);
+	m_bgmStep = static_cast<int>(m_soundManager->m_bgmVolume * MAX_STEP + 0.5f);
+	m_seStep = static_cast<int>(m_soundManager->m_seVolume * MAX_STEP + 0.5f);
 
 	/** UIに反映させる*/
 	UpdateBGMUI();
@@ -211,13 +211,13 @@ void SoundPause::ButtonCount()
 	{
 		/**選択番号を減らす*/
 		m_Count++;
-		p_chiceSE = m_choiceSound->PlayingSE(SoundSE::enChoiceSE, false);
+		m_chiceSE = m_soundManager->PlayingSE(SoundSE::enChoiceSE, false);
 	}
 	/** 上キーで前の項目へ */
 	if (g_pad[0]->IsTrigger(enButtonUp))
 	{
 		m_Count--;
-		p_chiceSE = m_choiceSound->PlayingSE(SoundSE::enChoiceSE, false);
+		m_chiceSE = m_soundManager->PlayingSE(SoundSE::enChoiceSE, false);
 	}
 
 	/** 範囲外に行ったら一番下にループ*/
@@ -245,6 +245,8 @@ void SoundPause::ButtonCount()
 		/** スタートボタンでポーズ画面へ戻る*/
 		if (g_pad[0]->IsTrigger(enButtonA))
 		{
+			/** 決定SEを流す*/
+			m_decisionSE = m_soundManager->PlayingSE(enGameStartSE);
 			/** ポーズ画面を有効化*/
 			m_pause->Activate();
 
@@ -288,7 +290,7 @@ void SoundPause::barBGM()
 		m_bgmStep--;
 	}
 	/** 音量をfloatに変換してSoundManagerに反映させている*/
-	m_choiceSound->m_bgmVolume = static_cast<float>(m_bgmStep) / MAX_STEP;
+	m_soundManager->m_bgmVolume = static_cast<float>(m_bgmStep) / MAX_STEP;
 	/** つまみの表示を更新*/
 	UpdateBGMUI();
 }
@@ -306,7 +308,7 @@ void SoundPause::barSE()
 		m_seStep--;
 	}
 	/** 音量をfloatに変換してSoundManagerに反映させている*/
-	m_choiceSound->m_seVolume = static_cast<float>(m_seStep) / MAX_STEP;
+	m_soundManager->m_seVolume = static_cast<float>(m_seStep) / MAX_STEP;
 	/** つまみの表示を更新*/
 	UpdateSEUI();
 

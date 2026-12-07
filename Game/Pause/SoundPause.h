@@ -116,14 +116,11 @@ private:
 	SpriteRender m_voiceUISpriteRender;
 
 	/** サウンドマネージャーのポインタ*/
-	SoundManager* m_choiceSound = nullptr;
-	/** 選択する時のSEのサウンドソースのポインタ*/
-	SoundSource* p_chiceSE = nullptr;
-	/** 決定する時のSEのサウンドソースのポインタ*/
-	SoundSource* p_decisionSE = nullptr;
-
-	/** サウンドマネージャーのポインタ */
 	SoundManager* m_soundManager = nullptr;
+	/** 選択する時のSEのサウンドソースのポインタ*/
+	SoundSource* m_chiceSE = nullptr;
+	/** 決定する時のSEのサウンドソースのポインタ*/
+	SoundSource* m_decisionSE = nullptr;
 
 	/** ゲームのポインタ*/
 	Pause* m_pause = nullptr;

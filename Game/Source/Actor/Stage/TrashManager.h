@@ -3,6 +3,7 @@
 #include"Trash.h"
 #include<array>
 #include<random>
+class SoundManager;
 class Score;
 class TrashManager : public Actor
 {
@@ -115,5 +116,11 @@ private:
 	int m_spawnIndex = 0;
 	/** ゴミが全て生成されたかどうか*/
 	bool m_isStarted = false;
+
+	SoundManager* m_soundManager = nullptr;
+	/** ゴミを捨てるときのSE */
+	SoundSource* m_trashDustSE = nullptr;
+	/** ごみを吸ったときのSE*/
+	SoundSource* m_SuctionSE = nullptr;
 };
 
