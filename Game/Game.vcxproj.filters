@@ -149,6 +149,8 @@
     <ClCompile Include="CountDown\CountDown.cpp">
       <Filter>CountDown</Filter>
     </ClCompile>
+    <ClCompile Include="Mission.cpp" />
+    <ClCompile Include="Cage.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -233,5 +235,7 @@
     <ClInclude Include="CountDown\CountDown.h">
       <Filter>CountDown</Filter>
     </ClInclude>
+    <ClInclude Include="Mission.h" />
+    <ClInclude Include="Cage.h" />
   </ItemGroup>
 </Project>

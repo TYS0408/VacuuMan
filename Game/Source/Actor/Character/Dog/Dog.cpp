@@ -2,6 +2,8 @@
 #include "Dog.h"
 #include"FakeTrash/FakeTrash.h"
 #include"CountDown/CountDown.h"
+#include"Source/Actor/Character/Player/Player.h"
+#include"Cage.h"
 namespace
 {
 	/** ファイルパス*/
@@ -80,6 +82,40 @@ namespace
 	/** 目標地点の周囲も調べる*/
 	constexpr float CHECK_RADIUS = 20.0f;
 
+	/*犬を抱えてケージに戻す際に使う定数*/
+	/** Aボタンの画像*/
+	const char* ABUTTON_PATH = "Assets/Sprite/TrashUI/Abuttan.dds";
+	/*Aボタンの縦・横幅*/
+	constexpr float ABUTTON_W = 100.0f;
+	constexpr float ABUTTON_H = 75.0f;
+
+	/** Aボタンを出す、犬の頭上の高さ*/
+	constexpr float A_BUTTON_OFFSET_Y = 150.0f;
+	/** この距離以内なら持ち上げられる*/
+	constexpr float PICKUP_DIST = 100.0f;
+	/** 抱える位置(プレイヤーの前方・胸の高さ)*/
+	constexpr float CARRY_FRONT = 40.0f;
+	constexpr float CARRY_HEIGHT_FRONT = 70.0f;
+	///** 揺れ(上下)*/
+	//constexpr float CARRY_BOB_SPEED = 12.0f;
+	//constexpr float CARRY_BOB_RANGE = 4.0f;
+
+	/** 暴れる動き(縦)*/
+	constexpr float STRUGGLE_V_SPEED = 14.0f;    // 縦の揺れの速さ
+	constexpr float STRUGGLE_V_RANGE = 10.0f;    // 縦の揺れ幅(位置)
+	constexpr float STRUGGLE_PITCH_RANGE = 0.5f; // 前後に傾ける角度(ラジアン)
+	/** 暴れる動き(横)*/
+	constexpr float STRUGGLE_H_SPEED = 10.0f;     // 横の揺れの速さ
+	constexpr float STRUGGLE_H_RANGE = 5.0f;     // 横の揺れ幅(位置)
+	constexpr float STRUGGLE_ROLL_RANGE = 0.6f;  // 左右に傾ける角度(ラジアン)
+	constexpr float STRUGGLE_YAW_RANGE = 0.6f;   // 向きのブレ(ラジアン)
+	/** ケージに入ったとみなす距離*/
+	constexpr float CAGE_IN_DIST = 100.0f;
+	/** ケージ内での犬の位置(ケージ中心からのオフセット)*/
+	const Vector3 CAGE_IN_OFFSET = Vector3(0.0f, 0.0f, 0.0f);
+	/** 暴れる方向にプレイヤーを押す力(1秒あたりの移動量)*/
+	constexpr float STRUGGLE_PUSH_POWER = 100.0f;
+
 
 
 }
@@ -97,6 +133,11 @@ bool Dog::Start()
 {
 	m_position = POS;
 	m_countdown = FindGO<CountDown>("countdown");
+	m_player = FindGO<Player>("player");
+	m_cage = FindGO<Cage>("cage");
+	/** Aボタンの初期化*/
+	m_aButtonSpriteRender.Init(ABUTTON_PATH, ABUTTON_W, ABUTTON_H);
+
 	/** キャラコンの初期化*/
 	//m_characterController.Init(COLLISIOM_W, COLLISIOM_H, m_position);
 	/** 立ちアニメーションクリップを読み込む*/
@@ -265,6 +306,8 @@ void Dog::ShuffleAreaRandom()
 	}
 
 
+
+
 void Dog::Update()
 {
 	/** ステート管理*/
@@ -279,12 +322,25 @@ void Dog::Update()
 	{
 		return;
 	}
+
+	/** 抱えられている間はプレイヤーに追従*/
+	if (m_isCarried)
+	{
+		UpdateCarried();
+		m_modelRender.SetPosition(m_position);
+		m_modelRender.SetRotation(m_rotation);
+		m_modelRender.Update();
+		return;
+	}
 	/** 移動*/
 	Move();
 	/** 回転*/
 	Rotation();
 	/** 走っている間はゴミを落とす処理*/
 	UpdateDropFakeTrash();
+	/** 持ち上げ判定(まだAボタンの処理は無し)*/
+	CheckPickUp();
+	UpdateAButtonSprite();
 	m_modelRender.SetPosition(m_position);
 	m_modelRender.SetRotation(m_rotation);
 	m_modelRender.Update();
@@ -351,12 +407,15 @@ void Dog::Rotation()
 
 void Dog::ManageState()
 {
-	/** 犬の待機時間が０になるまで*/
-	if (m_waitTimer > 0.0f)
+	if (m_isCarried)
+	{
+		m_state = 2;
+	}
+	/** ケージに入っていたら*/
+	else if (m_isCaged || m_waitTimer > 0.0f)
 	{
 		m_state = 0;
 	}
-	/** 移動してたら*/
 	else
 	{
 		m_state = 1;
@@ -368,6 +427,8 @@ void Dog::PlayAnimation()
 	switch (m_state)
 	{
 	case 0:
+	case 2:
+		/** 待機中と抱えられている間は立ちアニメ*/
 		m_modelRender.PlayAnimation(enAnimationClip_Idle);
 		break;
 
@@ -379,7 +440,92 @@ void Dog::PlayAnimation()
 	}
 
 }
+
+void Dog::CheckPickUp()
+{
+	m_canPickUp = false;
+	/**プレイヤーとの距離*/
+	Vector3 diff = m_player->GetPosition() - m_position;
+	diff.y = 0.0f;
+	/** 抱きかかえられる範囲になっていなかったら*/
+	if (diff.Length() > PICKUP_DIST)
+	{
+		return;
+	}
+	m_canPickUp = true;
+	/** Aボタンで抱える*/
+	if (g_pad[0]->IsTrigger(enButtonA))
+	{
+		m_isCarried = true;
+		/** もう抱えているのでAボタンを出さないようにする*/
+		m_canPickUp = false;
+		m_carryTimer = 0.0f;
+		m_player->SetIsCarring(true);
+	}
+}
+
+
+void Dog::UpdateAButtonSprite()
+{
+	if (!m_canPickUp)
+	{
+		return;
+	}
+
+	/** 犬の頭上のワールド座標をスクリーン座標に変換*/
+	Vector3 worldPos = m_position;
+	worldPos.y += A_BUTTON_OFFSET_Y;
+	Vector2 screenPos;
+	g_camera3D->CalcScreenPositionFromWorldPosition(screenPos, worldPos);
+
+	m_aButtonSpriteRender.SetPosition(Vector3(screenPos.x, screenPos.y, 0.0f));
+	m_aButtonSpriteRender.Update();
+}
+
+void Dog::UpdateCarried()
+{
+	m_carryTimer += g_gameTime->GetFrameDeltaTime();
+
+	/** プレイヤーの前方ベクトルと右ベクトルを作る*/
+	Vector3 forward = Vector3::AxisZ;
+	Vector3 right = Vector3::AxisX;
+	m_player->GetRotation().Apply(forward);
+	m_player->GetRotation().Apply(right);
+
+	/** 横の揺れ(周期をずらして規則的に見えないようにする)*/
+	/** sin/cosで往復する値を作る*/
+	const float hSin = sinf(m_carryTimer * STRUGGLE_H_SPEED);
+	const float hCos = cosf(m_carryTimer * STRUGGLE_H_SPEED * 1.3f);
+	/** 犬が振れている方向(プレイヤーの右方向 × 揺れ)にプレイヤーを押す*/
+	m_player->SetStruggleForce(right * (hSin * STRUGGLE_PUSH_POWER));
+
+	/** 位置: 胸の前を基準に、横に揺らす*/
+	m_position = m_player->GetPosition() + forward * CARRY_FRONT;
+	m_position.y += CARRY_HEIGHT_FRONT;
+	m_position += right * (hSin * STRUGGLE_H_RANGE);
+
+	/** 回転: プレイヤーの向きを基準にする
+	/** rollはZ軸周りに+-0.6ラジアン傾けている*/
+	Quaternion roll;
+	roll.SetRotation(Vector3::AxisZ, hSin * STRUGGLE_ROLL_RANGE);
+	Quaternion yaw;
+	/** yawは0.4ラジアル傾けている*/
+	yaw.SetRotation(Vector3::AxisY, hCos * STRUGGLE_YAW_RANGE);
+
+	/** 揺れの回転を合成してから、プレイヤーの向きを掛ける*/
+	Quaternion wobble = roll;
+	wobble.Multiply(yaw);
+	m_rotation = m_player->GetRotation();
+	m_rotation.Multiply(wobble);
+
+	
+}
 void Dog::Render(RenderContext& rc)
 {
 	m_modelRender.Draw(rc);
+	if (m_canPickUp)
+	{
+		m_aButtonSpriteRender.Draw(rc);
+	}
+	
 }

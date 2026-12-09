@@ -223,6 +223,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Cage.cpp" />
     <ClCompile Include="CleanRate\CleanRate.cpp" />
     <ClCompile Include="CountDown\CountDown.cpp" />
     <ClCompile Include="EffectManager\EffectManager.cpp" />
@@ -236,6 +237,7 @@
     <ClCompile Include="GameTimer\GameTimer.cpp" />
     <ClCompile Include="HeldTrashUI\HeldTrashUI.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Mission.cpp" />
     <ClCompile Include="Pause\Pause.cpp" />
     <ClCompile Include="Pause\SoundPause.cpp" />
     <ClCompile Include="Score\Score.cpp" />
@@ -258,6 +260,7 @@
     <ClCompile Include="TrashBox\TrashBox.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Cage.h" />
     <ClInclude Include="CleanRate\CleanRate.h" />
     <ClInclude Include="CountDown\CountDown.h" />
     <ClInclude Include="EffectManager\EffectManager.h" />
@@ -270,6 +273,7 @@
     <ClInclude Include="GameScene\Title.h" />
     <ClInclude Include="GameTimer\GameTimer.h" />
     <ClInclude Include="HeldTrashUI\HeldTrashUI.h" />
+    <ClInclude Include="Mission.h" />
     <ClInclude Include="Pause\Pause.h" />
     <ClInclude Include="Pause\SoundPause.h" />
     <ClInclude Include="Score\Score.h" />

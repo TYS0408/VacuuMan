@@ -4,6 +4,8 @@
 #include<array>
 class FakeTrash;
 class CountDown;
+class Player;
+class Cage;
 class Dog : public Character
 {
 public:
@@ -41,6 +43,13 @@ private:
 	void UpdateDropFakeTrash();
 	/** 区画をランダムに移動する処理*/
 	void ShuffleAreaRandom();
+	/** 犬を持ち上げられるかどうか調べる関数*/
+	void CheckPickUp();
+	/** Aボタンの表示位置を犬の頭上に合わせる*/
+	void UpdateAButtonSprite();
+	/**犬を抱えている間の処理*/
+	void UpdateCarried();
+
 	/** 区画をめぐる順番(これは4個で固定なのでarrayを使う)*/
 	std::array<int, 4> m_areaRandom = { 0,1,2,3 };
 
@@ -67,6 +76,21 @@ private:
 	Quaternion m_rotation = Quaternion::Identity;
 	/** カウントダウン*/
 	CountDown* m_countdown = nullptr;
+	/** プレイヤー*/
+	Player* m_player = nullptr;
+	/** ケージ*/
+	Cage* m_cage = nullptr;
+	/**Aボタンの画像*/
+	SpriteRender m_aButtonSpriteRender;
+	/** Aボタンを出すか*/
+	bool m_canPickUp = false;
+	/** 抱えられている最中か*/
+	bool m_isCarried = false;
+	/** ケージに入ったか*/
+	bool m_isCaged = false;
+	/** 抱えられている間の経過時間*/
+	float m_carryTimer = 0.0f;
+
 	/** 到着後の待機時間*/
 	float m_waitTimer = 0.0f;
 	/** 次にゴミを落とすまでのタイマー*/

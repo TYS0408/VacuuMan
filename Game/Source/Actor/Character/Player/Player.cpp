@@ -20,15 +20,15 @@ namespace
 	/** プレイヤーの初期座標*/
 	const Vector3 PLAYER_START_POSITION = Vector3(0.0f, 0.0f, -50.0f);
 
-
 	/** プレイヤーの大きさ*/
 	Vector3 PLAYER_SCALE = Vector3(1.0f,1.0f, 1.0f);
-
 
 	/** プレイヤーから見た掃除機の相対位置(右・上・前)*/
 	const Vector3 VACCUM_OFFSET = Vector3(30.0f, 40.0f, 40.0f);
 	/** モーションブレンドの数値*/
 	constexpr float ANIMATION_INTERPOLATE_TIME = 0.3f;
+	/** 犬を抱えているときの移動速度*/
+	constexpr float CARRY_SPEED = 0.7f;
 }
 
 Player::Player()
@@ -131,8 +131,8 @@ void Player::Update()
 
 void Player::UpdateSuctionState()
 {
-	/** ステートが1かつRTボタンが押されている間*/
-	const bool isPressRT = g_pad[0]->IsPress(enButtonRB2);
+	/** ステートが1かつRTボタンが押されている間かつ犬を抱えている間は吸い込めない*/
+	const bool isPressRT = !m_isCarrying&&g_pad[0]->IsPress(enButtonRB2);
 	m_isSuctioning =isPressRT;
 
 
@@ -186,15 +186,31 @@ void Player::Move()
 	/** 入力量を反映*/
 	Vector3 moveDir = forward * stickL.z + right * stickL.x;
 	moveDir *= 300.0f;
+	/** 犬を抱えている間は移動速度を遅くする*/
+	if (m_isCarrying)
+	{
+		moveDir *= CARRY_SPEED;
+	}
 	m_moveSpeed = moveDir;
+	/** 犬が暴れる力を一時的に足す(Execute の後で戻す)*/
+	Vector3 pushed = Vector3::Zero;
+	if (m_isCarrying)
+	{
+		pushed = m_struggleForce;
+		m_moveSpeed.x += pushed.x;
+		m_moveSpeed.z += pushed.z;
+	}
 
 	/** キャラクターコントローラーを使って座標を移動させる*/
 	m_transform.SetPosition(m_characterController.Execute(m_moveSpeed, g_gameTime->GetFrameDeltaTime()));
 
+	/** 足した分を戻す(Rotation と ManageState が入力だけを見るようにする)*/
+	m_moveSpeed.x -= pushed.x;
+	m_moveSpeed.z -= pushed.z;
 	Vector3 position = m_transform.GetPosition();
 
 	/** モデルの座標をキャラクターコントローラーの座標に合わせる*/
-	m_playerModelRender.SetPosition(m_transform.GetPosition());
+	m_playerModelRender.SetPosition(position);
 	
 }
 

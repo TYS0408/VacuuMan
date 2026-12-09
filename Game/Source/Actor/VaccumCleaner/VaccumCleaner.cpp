@@ -112,5 +112,10 @@ Vector3 VaccumCleaner::GetSuctionDirection()const
 
 void VaccumCleaner::Render(RenderContext& rc)
 {
+	/** 犬を抱えていたら描画をしない*/
+	if (!m_isDraw)
+	{
+		return;
+	}
 	m_modelRender.Draw(rc);
 }

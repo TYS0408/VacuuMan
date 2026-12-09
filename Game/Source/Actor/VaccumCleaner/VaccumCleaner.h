@@ -25,6 +25,13 @@ public:
 		m_rotation = rotation;
 		m_modelRender.SetRotation(rotation);
 	}
+
+	/** 描画するかどうか*/
+	void SetIsDraw(bool isDraw)
+	{
+		m_isDraw = isDraw;
+	}
+
 public:
 	/** 吸い込む口のワールド座標*/
 	Vector3 GetSuctionPosition()const;
@@ -50,6 +57,8 @@ private:
 	/** ノズル位置*/
 	Vector3 m_nozzleOffset = Vector3(-30.0f, 0.0f, 0.0f);
 	bool m_isSucking = false;
+	/** 描画するかどうかのフラグ*/
+	bool m_isDraw = true;
 
 };
 
