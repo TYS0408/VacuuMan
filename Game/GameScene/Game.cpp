@@ -94,6 +94,11 @@ bool Game::LoadStepByStep()
 		m_score = NewGO<Score>(0, "score");
 		/** ロード中に表示できないようにするために非アクティブにする*/
 		m_score->Deactivate();
+		m_initStep = InitStep::Dog;
+		break;
+		/** 犬*/
+	case Game::InitStep::Dog:
+		m_dog = NewGO<Dog>(0, "dog");
 		m_initStep = InitStep::TrashManager;
 		break;
 		/** トラッシュマネージャー*/
@@ -106,24 +111,8 @@ bool Game::LoadStepByStep()
 		if (m_trashManager->LoadStepByStep())
 		{
 			/** 分割生成が終わったらstepを次に進める*/
-			m_initStep = InitStep::Cage;
+			m_initStep = InitStep::TrashBox;
 		}
-		break;
-	case Game::InitStep::Cage:
-		m_cage = NewGO<Cage>(0, "cage");
-		m_initStep = InitStep::Dog;
-		break;
-		/** 犬*/
-	case Game::InitStep::Dog:
-		m_dog = NewGO<Dog>(0, "dog");
-		m_initStep = InitStep::CleanRate;
-		break;
-		/** 達成率*/
-	case Game::InitStep::CleanRate:
-		m_cleanRate = NewGO<CleanRate>(0, "cleanrate");
-		/** ロード中に表示できないようにするために非アクティブにする*/
-		m_cleanRate->Deactivate();
-		m_initStep = InitStep::TrashBox;
 		break;
 		/** トラッシュボックス*/
 	case Game::InitStep::TrashBox:
@@ -135,8 +124,21 @@ bool Game::LoadStepByStep()
 		m_heldTrashUI = NewGO<HeldTrashUI>(0, "heldtrashui");
 		/** ロード中に表示できないようにするために非アクティブにする*/
 		m_heldTrashUI->Deactivate();
+		m_initStep = InitStep::Cage;
+		break;
+		/** ケージ*/
+	case Game::InitStep::Cage:
+		m_cage = NewGO<Cage>(0, "cage");
+		m_initStep = InitStep::CleanRate;
+		break;
+		/** 達成率*/
+	case Game::InitStep::CleanRate:
+		m_cleanRate = NewGO<CleanRate>(0, "cleanrate");
+		/** ロード中に表示できないようにするために非アクティブにする*/
+		m_cleanRate->Deactivate();
 		m_initStep = InitStep::Num;
 		break;
+	
 	case Game::InitStep::Num:
 		break;
 	}

@@ -38,12 +38,12 @@ public:
 		GameCamera,
 		Timer,
 		Score,
-		TrashManager,
-		Cage,
 		Dog,
-		CleanRate,
+		TrashManager,
 		TrashBox,
 		HeldTrashUI,
+		Cage,
+		CleanRate,
 		Num
 	};
 	InitStep m_initStep = InitStep::Stage;

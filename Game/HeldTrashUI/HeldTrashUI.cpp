@@ -107,10 +107,14 @@ void HeldTrashUI::Update()
 	{
 		return;
 	}
+	
 	if (m_trashManager == nullptr)
 	{
 		return;
 	}
+	/** 揺れはAボタンの表示に関係なく進め続ける*/
+	m_bobTimer += g_gameTime->GetFrameDeltaTime();
+	m_bobOffsetY = sinf(m_bobTimer * TRASHUI_MOVE_SPEED) * TRASHUI_MOVE_RANGE;
 	/** Aボタンをゴミ箱の上で上下に動かす関数*/
 	MoveAbuttan();
 
@@ -150,24 +154,10 @@ void HeldTrashUI::MoveAbuttan()
 void HeldTrashUI::MoveUI()
 {
 
-	if (!m_isShowAbuttan)
-	{
-		/** 表示している間だけ時間を進める*/
-		m_trashUITimer += g_gameTime->GetFrameDeltaTime();
-		/** sinfは-1～1を返すので、幅をかけて基準位置に足すことで
-		上下に動く距離にする*/
-		Vector3 pos = ICON_POS;
-		/** m_abuttanTimer * ABUTTAN_MOVE_SPEED　=経過時間に速さをかけた値*/
-
-		pos.y += sinf(m_trashUITimer *TRASHUI_MOVE_SPEED) * TRASHUI_MOVE_RANGE;
-		m_trashUISpriteRender.SetPosition(pos);
-		m_trashUISpriteRender.Update();
-	}
-	else
-	{
-		/** 非表示になったらリセット。次に出す時は基準位置から動き始める*/
-		m_trashUITimer = 0.0f;
-	}
+	Vector3 pos = ICON_POS;
+	pos.y += m_bobOffsetY;
+	m_trashUISpriteRender.SetPosition(pos);
+	m_trashUISpriteRender.Update();
 }
 
 void HeldTrashUI::Render(RenderContext& rc)

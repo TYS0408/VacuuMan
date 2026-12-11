@@ -6,6 +6,7 @@ class FakeTrash;
 class CountDown;
 class Player;
 class Cage;
+class Pause;
 class Dog : public Character
 {
 public:
@@ -20,6 +21,12 @@ public:
 	void SetPosition(const Vector3& pos)
 	{
 		m_position = pos;
+	}
+
+	/** 犬がケージに入っているかを取得する関数*/
+	bool IsGetInCage()const
+	{
+		return m_isCaged;
 	}
 
 private:
@@ -81,6 +88,8 @@ private:
 	Player* m_player = nullptr;
 	/** ケージ*/
 	Cage* m_cage = nullptr;
+	/** ポーズ*/
+	Pause* m_pause = nullptr;
 	/**Aボタンの画像*/
 	SpriteRender m_aButtonSpriteRender;
 	/** Aボタンを出すか*/

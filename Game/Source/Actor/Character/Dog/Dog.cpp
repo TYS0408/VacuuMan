@@ -3,6 +3,7 @@
 #include"FakeTrash/FakeTrash.h"
 #include"CountDown/CountDown.h"
 #include"Source/Actor/Character/Player/Player.h"
+#include"Pause/Pause.h"
 #include"Cage.h"
 namespace
 {
@@ -134,9 +135,11 @@ Dog::~Dog()
 bool Dog::Start()
 {
 	m_position = POS;
+	/** それぞれの情報を取得*/
 	m_countdown = FindGO<CountDown>("countdown");
 	m_player = FindGO<Player>("player");
 	m_cage = FindGO<Cage>("cage");
+	m_pause = FindGO<Pause>("pause");
 	/** Aボタンの初期化*/
 	m_aButtonSpriteRender.Init(ABUTTON_PATH, ABUTTON_W, ABUTTON_H);
 
@@ -312,11 +315,20 @@ void Dog::ShuffleAreaRandom()
 
 void Dog::Update()
 {
+	if (m_cage == nullptr)
+	{
+		m_cage = FindGO<Cage>("cage");
+	}
+
 	/** ステート管理*/
 	ManageState();
 	/** アニメーション*/
 	PlayAnimation();
-
+	/** ポーズ中は犬の動きを止める*/
+	if (m_pause->GetIsPause())
+	{
+		return;
+	}
 	
 	/**	カウントダウン中は犬が動かないようにする*/
 	if (m_countdown->GetIsCountDown())
@@ -479,6 +491,11 @@ void Dog::CheckPickUp()
 
 void Dog::UpdateAButtonSprite()
 {
+	/** 犬を抱えていてAボタンのUIが出ていたらUIを隠す*/
+	if (m_cage != nullptr)
+	{
+		m_cage->SetIsHideIcon(m_iscanPutInCage);
+	}
 	if (!m_iscanPickUp&&!m_iscanPutInCage)
 	{
 		/** 非表示になったらリセットする。次に出すときは基準位置から動くようにする*/
@@ -558,6 +575,7 @@ void Dog::CheckPutInCage()
 		m_isCarried = false;
 		m_isCaged = true;
 		m_iscanPutInCage = false;
+
 		/** プレイヤーを抱え込んでいる状態から掃除機を持っている状態に戻す*/
 		m_player->SetIsCarring(false);
 		m_player->SetStruggleForce(Vector3::Zero);

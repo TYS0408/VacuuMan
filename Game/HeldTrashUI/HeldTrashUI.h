@@ -13,6 +13,12 @@ public:
 	bool Start()override;
 	void Update()override;
 	void Render(RenderContext& rc)override;
+
+	/** ゴミ箱の上に出しているUIの揺れ幅を取得*/
+	float GetBobOffsetY()const
+	{
+		return m_bobOffsetY;
+	}
 private:
 	/** ゴミ箱の上に出ているAボタンの上下移動処理*/
 	void MoveAbuttan();
@@ -52,8 +58,8 @@ private:
 	/** Aボタンの上下移動の経過時間*/
 	float m_abuttanTimer = 0.0f;
 
-	/** ゴミ箱の上に出すUIの上下移動の経過時間*/
-	float m_trashUITimer = 0.0f;
+	float m_bobTimer = 0.0f;
+	float m_bobOffsetY = 0.0f;
 	
 };
 
