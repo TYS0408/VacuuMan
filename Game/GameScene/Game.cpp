@@ -106,9 +106,12 @@ bool Game::LoadStepByStep()
 		if (m_trashManager->LoadStepByStep())
 		{
 			/** 分割生成が終わったらstepを次に進める*/
-			m_initStep = InitStep::Dog;
+			m_initStep = InitStep::Cage;
 		}
-		
+		break;
+	case Game::InitStep::Cage:
+		m_cage = NewGO<Cage>(0, "cage");
+		m_initStep = InitStep::Dog;
 		break;
 		/** 犬*/
 	case Game::InitStep::Dog:
@@ -132,10 +135,6 @@ bool Game::LoadStepByStep()
 		m_heldTrashUI = NewGO<HeldTrashUI>(0, "heldtrashui");
 		/** ロード中に表示できないようにするために非アクティブにする*/
 		m_heldTrashUI->Deactivate();
-		m_initStep = InitStep::Cage;
-		break;
-	case Game::InitStep::Cage:
-		m_cage = NewGO<Cage>(0, "cage");
 		m_initStep = InitStep::Num;
 		break;
 	case Game::InitStep::Num:

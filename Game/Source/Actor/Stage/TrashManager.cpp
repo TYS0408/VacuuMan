@@ -510,8 +510,6 @@ int TrashManager::DiscardHeldTrash()
 		{
 			m_trashDustSE = m_soundManager->PlayingSE(enTrashDustSE, false);
 		}
-		
-
 		/** 達成率に反映*/
 		m_currentCleanPoint += held.cleanPoint;
 		/** スコアに反映*/

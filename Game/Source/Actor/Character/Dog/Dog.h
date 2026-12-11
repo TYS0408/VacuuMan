@@ -49,7 +49,8 @@ private:
 	void UpdateAButtonSprite();
 	/**犬を抱えている間の処理*/
 	void UpdateCarried();
-
+	/** ケージに入れられる状態か調べて、Aボタンで格納する関数*/
+	void CheckPutInCage();
 	/** 区画をめぐる順番(これは4個で固定なのでarrayを使う)*/
 	std::array<int, 4> m_areaRandom = { 0,1,2,3 };
 
@@ -83,11 +84,13 @@ private:
 	/**Aボタンの画像*/
 	SpriteRender m_aButtonSpriteRender;
 	/** Aボタンを出すか*/
-	bool m_canPickUp = false;
+	bool m_iscanPickUp = false;
 	/** 抱えられている最中か*/
 	bool m_isCarried = false;
 	/** ケージに入ったか*/
 	bool m_isCaged = false;
+	/** ケージに入れられる状態かどうか*/
+	bool m_iscanPutInCage = false;
 	/** 抱えられている間の経過時間*/
 	float m_carryTimer = 0.0f;
 
@@ -97,6 +100,9 @@ private:
 	float m_DropTimer = 0.0f;
 	/** 引っかかっている時間*/
 	float m_stuckTimer = 0.0f;
+	/** 犬用Aボタンを描画するかどうか*/
+	/** 犬用Aボタンの上下移動の経過時間*/
+	float m_abuttanTimer = 0.0f;
 	/** 現在のステート*/
 	uint8_t m_state = 0;
 	enum EnAnimationClip

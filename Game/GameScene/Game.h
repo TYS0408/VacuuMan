@@ -39,11 +39,11 @@ public:
 		Timer,
 		Score,
 		TrashManager,
+		Cage,
 		Dog,
 		CleanRate,
 		TrashBox,
 		HeldTrashUI,
-		Cage,
 		Num
 	};
 	InitStep m_initStep = InitStep::Stage;
